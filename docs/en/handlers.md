@@ -6,7 +6,7 @@ A handler is a method of the bot's class of the form `async def on_...`. All of 
 in `Bot` and **do nothing by default**, so you override only the ones you need.
 
 ```python
-from sukarisebot import Bot, Location, User
+from slayrisebot import Bot, Location, User
 
 
 class Greeter(Bot):
@@ -177,7 +177,7 @@ the bot's wallet (`gold_bar_10` gives 10 gold). The owner collects the accumulat
 personal cabinet. For an example see [`examples/tipping_bot.py`](../../examples/tipping_bot.py).
 
 ```python
-from sukarisebot import Bot, CurrencyItem, Item, User
+from slayrisebot import Bot, CurrencyItem, Item, User
 
 
 class Thanks(Bot):
@@ -203,7 +203,7 @@ reply with `await self.api.send_message(conversation_id, "…")`.
 - The bot takes part only in direct conversations (not in groups).
 
 ```python
-from sukarisebot import Bot
+from slayrisebot import Bot
 
 
 class Echo(Bot):
@@ -220,11 +220,11 @@ async def on_error(self, error: Exception, event: Event | None) -> None
 ```
 
 A handler, command or timer raised an exception. By default the error is written to the
-`sukarisebot` log together with a traceback. Override the method to, for example, tell the
+`slayrisebot` log together with a traceback. Override the method to, for example, tell the
 owner:
 
 ```python
-from sukarisebot import Bot, Event
+from slayrisebot import Bot, Event
 
 
 class Careful(Bot):

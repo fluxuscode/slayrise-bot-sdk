@@ -1,6 +1,6 @@
 """Движок соединения: один websocket, один читатель, один диспетчер, один keepalive.
 
-Низкоуровневая часть SDK. Обычному боту она не нужна: :class:`sukarisebot.Bot`
+Низкоуровневая часть SDK. Обычному боту она не нужна: :class:`slayrisebot.Bot`
 сам создаёт движок и управляет им.
 
 **Как работает движок.**
@@ -36,6 +36,7 @@ import random
 import time
 from collections.abc import Awaitable, Callable, Iterable, Mapping
 from itertools import count
+from types import SimpleNamespace
 from typing import Protocol
 
 import aiohttp
@@ -54,8 +55,8 @@ from .protocol import (
     wants_no_reconnect,
 )
 
-DEFAULT_URL = "wss://production-portal-refb.sukarise.ru/web/botapi"
-"""Адрес шлюза ботов по умолчанию. Переопределяется аргументом ``url`` или переменной ``SUKARISEBOT_URL``."""
+DEFAULT_URL = "wss://production-portal-refb.slayrise.io/web/botapi"
+"""Адрес шлюза ботов по умолчанию. Переопределяется аргументом ``url`` или переменной ``SLAYRISEBOT_URL``."""
 
 _MAX_FRAME_BYTES = 256 * 1024
 _KEEPALIVE_FRAME = encode("KeepaliveRequest", None, {})
@@ -72,7 +73,7 @@ _RATE_LIMIT_PREFIX = "Rate limit exceeded"
 _RATE_LIMIT_RETRIES = 3
 _RATE_LIMIT_PAUSE = 1.0
 
-log = logging.getLogger("sukarisebot")
+log = logging.getLogger("slayrisebot")
 
 type SessionHandler = Callable[[SessionMetadata], Awaitable[None]]
 """Асинхронная функция, которая получает сессию при каждом (пере)подключении."""
@@ -86,7 +87,7 @@ type _QueueItem = SessionMetadata | Event
 class Requester(Protocol):
     """Всё, что умеет отправить один запрос и вернуть ответный кадр.
 
-    В работе это :class:`Engine`; в тестах — :class:`sukarisebot.RecordingRequester`.
+    В работе это :class:`Engine`; в тестах — :class:`slayrisebot.RecordingRequester`.
     :class:`BotAPI` зависит только от этого интерфейса, поэтому его можно
     подставить любой свой реализацией.
     """
@@ -108,6 +109,16 @@ def _with_events(url: str, subscriptions: list[str]) -> str:
         return url
     separator = "&" if "?" in url else "?"
     return f"{url}{separator}events={','.join(subscriptions)}"
+
+
+async def _reject_redirect(
+    _session: aiohttp.ClientSession,
+    _context: SimpleNamespace,
+    params: aiohttp.TraceRequestRedirectParams,
+) -> None:
+    # aiohttp can forward custom authentication headers while following HTTP redirects.
+    params.response.close()
+    raise ConnectionRefused("шлюз перенаправляет подключение; укажите его прямой WebSocket-адрес")
 
 
 class Engine:
@@ -204,8 +215,12 @@ class Engine:
             недоступна, бот подключился из другого места) либо отказал временно
             при ``reconnect=False``.
         """
-        dispatcher = asyncio.create_task(self._dispatch(), name="sukarisebot-dispatch")
-        http = aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=None, sock_connect=10.0))
+        dispatcher = asyncio.create_task(self._dispatch(), name="slayrisebot-dispatch")
+        trace = aiohttp.TraceConfig()
+        trace.on_request_redirect.append(_reject_redirect)
+        http = aiohttp.ClientSession(
+            timeout=aiohttp.ClientTimeout(total=None, sock_connect=10.0), trace_configs=[trace]
+        )
         attempt = 0
         not_found_since: float | None = None
         try:
@@ -223,7 +238,7 @@ class Engine:
                         if started - not_found_since > self._not_found_grace:
                             raise ConnectionRefused(
                                 f"шлюз отвечает HTTP 404 уже {started - not_found_since:.0f} с: "
-                                "проверьте адрес шлюза (SUKARISEBOT_URL) и включён ли бот-API на сервере"
+                                "проверьте адрес шлюза (SLAYRISEBOT_URL) и включён ли бот-API на сервере"
                             ) from exc
                     if not self._reconnect:
                         raise ConnectionRefused(f"сервер отказал в подключении (HTTP {exc.status})", False) from exc

@@ -9,8 +9,8 @@ the connection is lost, when the bot waits for an answer.
 
 ## The big picture
 
-A bot is a SukaRise account driven by a program. The program holds **one websocket** to the
-SukaRise bot gateway. Frames go both ways over it: JSON objects with a `_type` field.
+A bot is a SlayRise account driven by a program. The program holds **one websocket** to the
+SlayRise bot gateway. Frames go both ways over it: JSON objects with a `_type` field.
 
 ```mermaid
 flowchart LR
@@ -22,7 +22,7 @@ flowchart LR
         A -- "request(...)" --> E
         E -- "events" --> B
     end
-    E <-- "websocket<br/>JSON frames" --> G["SukaRise bot gateway"]
+    E <-- "websocket<br/>JSON frames" --> G["SlayRise bot gateway"]
     G <--> R["Room<br/>(2D or 3D)"]
 ```
 
@@ -31,7 +31,7 @@ flowchart LR
   method is one request to the server.
 - **`Engine`** is the low-level part: it holds the websocket, numbers the requests, waits for
   answers, receives events and reconnects.
-- The SukaRise gateway turns the bot's requests into actions in the room and the room's events
+- The SlayRise gateway turns the bot's requests into actions in the room and the room's events
   into frames for the bot. In the room the bot behaves like a player: it has an account, a
   position and an appearance, and obeys the same rules as a person.
 
@@ -49,12 +49,12 @@ flowchart LR
 | `storage.py` | `JsonStore`: data between runs | Optional |
 | `outfit.py` | The outfit check | Rarely |
 | `testing.py` | `Harness`: tests without a server | In tests |
-| `cli.py`, `__main__.py` | Starting with `python -m sukarisebot` | To start a bot |
+| `cli.py`, `__main__.py` | Starting with `python -m slayrisebot` | To start a bot |
 | `engine.py` | `Engine`: websocket, queue, reconnection, keepalive | No |
 | `protocol.py` | Encoding and decoding frames | No |
 | `limits.py` | The request rate limiter | No |
 
-Everything needed for work is exported from the package: `from sukarisebot import Bot, ...`.
+Everything needed for work is exported from the package: `from slayrisebot import Bot, ...`.
 
 ## A bot's life: from start to stop
 
@@ -147,7 +147,7 @@ commands will see it when its turn in the queue comes.
 
 Every handler, command and timer runs under protection: an exception stops neither the
 dispatcher nor the bot. It is passed to **`on_error(error, event)`**; by default it is written
-to the `sukarisebot` log with a traceback. If `on_error` itself fails, that too goes to the log
+to the `slayrisebot` log with a traceback. If `on_error` itself fails, that too goes to the log
 and the bot carries on.
 
 ## Event subscriptions
@@ -212,7 +212,7 @@ sequenceDiagram
 ### Rate limits
 
 The server reports the budget in `SessionMetadata.rate_limits`: pairs of "requests per seconds"
-per category. Typical values of the SukaRise gateway:
+per category. Typical values of the SlayRise gateway:
 
 | Category | Which methods | Limit |
 |---|---|---|
@@ -259,7 +259,7 @@ with `ConnectionRefused`.
 An HTTP 404 answer is a special case. While the server is being updated the bot API route may be
 missing for a few seconds, so a 404 is retried. But if the gateway answers 404 for longer than 5
 minutes in a row (the `not_found_grace` parameter of `Engine`), the address is wrong: `run()`
-finishes with `ConnectionRefused` and a hint to check `SUKARISEBOT_URL`.
+finishes with `ConnectionRefused` and a hint to check `SLAYRISEBOT_URL`.
 
 If a bot is started from two places at once with the same token, the **new** connection wins, and
 the old one gets a final refusal "This bot connected from another place". This way two processes

@@ -11,7 +11,7 @@
 
 from pathlib import Path
 
-from sukarisebot import Bot, Context, CurrencyItem, Item, JsonStore, JsonValue, User, command
+from slayrisebot import Bot, Context, CurrencyItem, Item, JsonStore, JsonValue, User, command
 
 GENEROUS = 500  # чаевые от этой суммы бот благодарит вслух
 

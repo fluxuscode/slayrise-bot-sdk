@@ -51,13 +51,13 @@ from .models import (
 )
 from .room import Room
 
-log = logging.getLogger("sukarisebot")
+log = logging.getLogger("slayrisebot")
 
-ENV_TOKEN: Final = "SUKARISEBOT_TOKEN"
+ENV_TOKEN: Final = "SLAYRISEBOT_TOKEN"
 """Переменная окружения с токеном бота (``srbot_…``)."""
-ENV_ROOM_ID: Final = "SUKARISEBOT_ROOM_ID"
+ENV_ROOM_ID: Final = "SLAYRISEBOT_ROOM_ID"
 """Переменная окружения с идентификатором комнаты."""
-ENV_URL: Final = "SUKARISEBOT_URL"
+ENV_URL: Final = "SLAYRISEBOT_URL"
 """Переменная окружения с адресом шлюза; если её нет, берётся :data:`DEFAULT_URL`."""
 
 type PeriodicHandler = Callable[[], Awaitable[None]]
@@ -87,13 +87,13 @@ class _Schedule:
 
 
 class Bot:
-    """Базовый класс любого бота SukaRise.
+    """Базовый класс любого бота SlayRise.
 
     Наследуйте его, переопределите нужные обработчики ``on_...`` и запустите бота
     методом :meth:`start` (блокирующий вызов для скриптов) или :meth:`run`
     (корутина для своего цикла событий)::
 
-        from sukarisebot import Bot, Location, User
+        from slayrisebot import Bot, Location, User
 
         class Greeter(Bot):
             async def on_user_join(self, user: User, position: Location) -> None:
@@ -316,8 +316,8 @@ class Bot:
         """Подключиться и работать, пока не вызван :meth:`stop` или сервер не откажет насовсем.
 
         Без аргументов токен и комната берутся из переменных окружения
-        ``SUKARISEBOT_TOKEN`` и ``SUKARISEBOT_ROOM_ID``, а адрес шлюза — из
-        ``SUKARISEBOT_URL`` (если её нет, используется :data:`DEFAULT_URL`).
+        ``SLAYRISEBOT_TOKEN`` и ``SLAYRISEBOT_ROOM_ID``, а адрес шлюза — из
+        ``SLAYRISEBOT_URL`` (если её нет, используется :data:`DEFAULT_URL`).
 
         При потере связи бот подключается заново (``reconnect=True``) с растущей
         паузой до 30 секунд; при каждом новом подключении вызывается
@@ -526,7 +526,7 @@ class Bot:
     async def on_error(self, error: Exception, event: Event | None) -> None:
         """Обработчик, команда или таймер выбросили исключение. Бот продолжает работать.
 
-        По умолчанию ошибка записывается в журнал ``sukarisebot`` вместе с
+        По умолчанию ошибка записывается в журнал ``slayrisebot`` вместе с
         трассировкой. Переопределите метод, чтобы, например, сообщить владельцу.
         Если упадёт и сам ``on_error``, это тоже попадёт в журнал, а бот продолжит.
 
@@ -672,7 +672,7 @@ class Bot:
         if self._tasks:
             return
         for schedule in self._schedules:
-            self._tasks.append(asyncio.create_task(self._tick(schedule), name=f"sukarisebot-every-{schedule.seconds:g}s"))
+            self._tasks.append(asyncio.create_task(self._tick(schedule), name=f"slayrisebot-every-{schedule.seconds:g}s"))
 
     async def _tick(self, schedule: _Schedule) -> None:
         while True:

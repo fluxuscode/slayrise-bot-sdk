@@ -26,9 +26,9 @@ from typing import Final, Protocol
 from .commands import validate_command_name, validate_cooldown
 from .errors import InvalidArgument
 
-COMMAND_MARK: Final = "__sukarisebot_command__"
+COMMAND_MARK: Final = "__slayrisebot_command__"
 """Имя атрибута, в который ``@command`` кладёт описание команды."""
-EVERY_MARK: Final = "__sukarisebot_every__"
+EVERY_MARK: Final = "__slayrisebot_every__"
 """Имя атрибута, в который ``@every`` кладёт период таймера."""
 
 

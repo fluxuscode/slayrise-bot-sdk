@@ -7,7 +7,7 @@ All the data the SDK passes to your code consists of **immutable dataclasses** (
 (`==`) and to use as dictionary keys. The field names match the official Highrise SDK, so code
 written for that SDK reads the same.
 
-All the classes are imported from the package: `from sukarisebot import User, Position, ChatEvent`.
+All the classes are imported from the package: `from slayrisebot import User, Position, ChatEvent`.
 
 ## Allowed values (literals)
 
@@ -25,7 +25,7 @@ literal there is a set with the same values for checks at run time.
 
 ### `User`
 
-A SukaRise user: a player or another bot.
+A SlayRise user: a player or another bot.
 
 | Field | Type | Description |
 |---|---|---|
@@ -62,7 +62,7 @@ A seat on a piece of furniture.
 on furniture. Tell the variants apart with `isinstance` or `match`:
 
 ```python
-from sukarisebot import AnchorPosition, Location, Position
+from slayrisebot import AnchorPosition, Location, Position
 
 
 def describe(location: Location) -> str:

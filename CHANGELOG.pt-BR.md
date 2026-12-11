@@ -8,6 +8,14 @@ mudanças de comportamento também podem vir em versões menores; elas estão se
 
 ## Não lançado
 
+## 0.4.0 — 2026-12-11
+
+### Alterado
+
+- O gateway padrão de bots é `wss://production-portal-refb.slayrise.io/web/botapi`.
+- O pacote, o import do Python e o comando usam o nome `slayrisebot`.
+- Configure o SDK com `SLAYRISEBOT_TOKEN`, `SLAYRISEBOT_ROOM_ID` e `SLAYRISEBOT_URL`.
+
 ## 0.3.0 — 2026-11-12
 
 ### Corrigido
@@ -26,8 +34,8 @@ mudanças de comportamento também podem vir em versões menores; elas estão se
   funciona.
 - `reconnect=False` terminava em silêncio diante de uma recusa HTTP temporária da conexão (por
   exemplo, 503); agora é lançado um `ConnectionRefused` com `do_not_reconnect=False`.
-- O comando `sukarisebot module:Class` não achava o módulo no diretório atual (só o
-  `python -m sukarisebot` achava); agora acha.
+- O comando agora encontra módulos de bots no diretório atual, inclusive ao executar fora de
+  `python -m`.
 - A tabela de chamadas do `cooldown` crescia a cada jogador novo; os registros de jogadores que não
   escrevem há muito tempo agora são esquecidos.
 
@@ -64,9 +72,7 @@ mudanças de comportamento também podem vir em versões menores; elas estão se
 
 ### Documentação
 
-- Instalação: o repositório é público, então não é preciso conta no GitHub nem o `gh`; o pacote
-  ainda não está no PyPI. Trechos desatualizados foram corrigidos: em diagramas e descrições, uma
-  resposta HTTP 404 era tratada como definitiva.
+- As instruções de instalação cobrem o Git e os wheels de releases.
 - A seção "Idioma dos textos do SDK": as descrições no código, as exceções e as frases padrão do
   bot estão em russo.
 
@@ -80,9 +86,8 @@ mudanças de comportamento também podem vir em versões menores; elas estão se
 - Uma resposta HTTP 404 ao conectar não é mais definitiva: o bot tenta de novo, porque a rota pode
   estar indisponível enquanto o servidor é atualizado. As recusas definitivas continuam as mesmas:
   400, 401, 403 e "conectado de outro lugar".
-- O endereço padrão do gateway: `wss://production-portal-refb.sukarise.ru/web/botapi`.
-- Instalação a partir de uma release do GitHub: o arquivo `sukarisebot-0.2.0-py3-none-any.whl` na
-  página da release.
+- Essa versão passou a ter um gateway WebSocket padrão.
+- Foi adicionada a instalação pelo wheel da release do GitHub.
 - Em salas 3D (mundos) funcionam reações, sentar em móveis, teletransporte, moderação (kick, ban,
   unban, mute) e gorjetas do bot (dar). Antes, o servidor as recusava.
 - Em 3D o bot ouve as caminhadas e os emotes das pessoas: `on_user_move` e `on_emote` disparam lá
@@ -107,7 +112,7 @@ A primeira versão do SDK.
   carteira, o guarda-roupa e a roupa.
 - A lista da sala `bot.room`, o modo "sala limpa", o armazenamento `JsonStore`, o cliente HTTP
   compartilhado `bot.http`.
-- Testes sem servidor (`Harness`) e início pela linha de comando (`python -m sukarisebot`).
+- Testes sem servidor (`Harness`) e início pela linha de comando (`python -m`).
 - Tipagem estrita (`py.typed`, `mypy --strict`, `pyright` strict), descrições de todas as classes,
   métodos e campos públicos em russo, documentação no diretório `docs/`.
 - Os textos das exceções do SDK e as frases padrão do bot (a recusa a quem não é dono, "aguarde",

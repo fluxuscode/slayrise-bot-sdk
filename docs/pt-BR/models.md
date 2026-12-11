@@ -7,7 +7,7 @@ Todos os dados que o SDK entrega ao seu código são **dataclasses imutáveis** 
 (`==`) e usá-los como chaves de dicionário. Os nomes dos campos coincidem com o SDK oficial do
 Highrise, então um código escrito para aquele SDK se lê do mesmo jeito.
 
-Todas as classes são importadas do pacote: `from sukarisebot import User, Position, ChatEvent`.
+Todas as classes são importadas do pacote: `from slayrisebot import User, Position, ChatEvent`.
 
 ## Valores permitidos (literais)
 
@@ -26,7 +26,7 @@ execução.
 
 ### `User`
 
-Um usuário do SukaRise: um jogador ou outro bot.
+Um usuário do SlayRise: um jogador ou outro bot.
 
 | Campo | Tipo | Descrição |
 |---|---|---|
@@ -63,7 +63,7 @@ Um assento em um móvel.
 móvel. Distinga as variantes com `isinstance` ou `match`:
 
 ```python
-from sukarisebot import AnchorPosition, Location, Position
+from slayrisebot import AnchorPosition, Location, Position
 
 
 def describe(location: Location) -> str:

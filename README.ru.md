@@ -1,8 +1,8 @@
 [English](README.md) | **Русский** | [Português (Brasil)](README.pt-BR.md)
 
-# SukaRiseBot
+# SlayRiseBot
 
-Асинхронный типизированный **Python SDK для ботов SukaRise**. Бот подключается к комнате
+Асинхронный типизированный **Python SDK для ботов SlayRise**. Бот подключается к комнате
 по websocket, читает чат и события, ходит, говорит, модерирует, получает чаевые,
 отвечает на личные сообщения и ведёт хозяйство со своим кошельком. Всё это — обычным
 Python-кодом с подсказками редактора и строгими типами.
@@ -10,7 +10,7 @@ Python-кодом с подсказками редактора и строгим
 ```python
 import random
 
-from sukarisebot import Bot, Context, Location, User, command
+from slayrisebot import Bot, Context, Location, User, command
 
 
 class Greeter(Bot):
@@ -44,35 +44,41 @@ if __name__ == "__main__":
 ## Требования
 
 - Python **3.13** или новее;
-- аккаунт SukaRise с активной подпиской **PREMIUM** (владелец бота);
+- аккаунт SlayRise с активной подпиской **PREMIUM** (владелец бота);
 - зависимость `aiohttp` устанавливается автоматически.
 
 ## Установка
 
-Репозиторий открытый, учётная запись GitHub и `gh` не нужны. Пакета в PyPI пока нет, поэтому
-ставьте из репозитория:
+Для установки из приватного репозитория нужен аккаунт GitHub с доступом к нему. Сначала настройте
+авторизацию Git.
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate        # Windows (PowerShell): .venv\Scripts\Activate.ps1
-pip install "sukarisebot @ git+https://github.com/fluxuscode/sukarise-bot-sdk.git"
+pip install --upgrade "slayrisebot @ git+https://github.com/fluxuscode/slayrise-bot-sdk.git"
 ```
 
-Нужна определённая версия: добавьте к адресу `@v0.2.0` (имя тега) либо скачайте файл `.whl` со
-страницы [Releases](https://github.com/fluxuscode/sukarise-bot-sdk/releases) и установите его
-командой `pip install имя-файла.whl`.
+Чтобы закрепить опубликованную версию, добавьте её тег к URL репозитория. Если на странице
+[Releases](https://github.com/fluxuscode/slayrise-bot-sdk/releases) доступен wheel, его можно
+установить через pip.
+
+Для импорта в Python и запуска из командной строки используйте `slayrisebot`. Свой адрес шлюза
+можно передать через `SLAYRISEBOT_URL`.
 
 ## Быстрый старт
 
-1. В личном кабинете SukaRise откройте раздел **«Боты»**, создайте бота и сохраните
+> На проде SlayRise шлюз ботов пока выключен. Проверить SDK можно локально через тестовый стенд. Шаги
+> для входа в комнату применимы после включения шлюза.
+
+1. В личном кабинете SlayRise откройте раздел **«Боты»**, создайте бота и сохраните
    токен (`srbot_…`) — он показывается один раз.
 2. В настройках своей комнаты найдите бота по имени и добавьте его в **дизайнеры**
    (и в **модераторы**, если бот будет модерировать).
 3. Запустите бота, передав токен и ID комнаты:
 
    ```bash
-   export SUKARISEBOT_TOKEN="srbot_..."
-   export SUKARISEBOT_ROOM_ID="room-..."
+   export SLAYRISEBOT_TOKEN="srbot_..."
+   export SLAYRISEBOT_ROOM_ID="room-..."
    python examples/greeter.py
    ```
 
@@ -118,7 +124,7 @@ pip install "sukarisebot @ git+https://github.com/fluxuscode/sukarise-bot-sdk.gi
 | Личные сообщения | да | да |
 | Кошелёк, гардероб, наряд, покупки за золото | да | да |
 
-Недоступно ботам на сервере SukaRise: парные эмоции, смена прав в комнате
+Недоступно ботам на сервере SlayRise: парные эмоции, смена прав в комнате
 (`set_privileges` всегда отказывает), голосовой чат, рюкзак, платные услуги комнаты,
 перенос людей в другую комнату, медиа-сообщения.
 
@@ -131,8 +137,8 @@ pip install "sukarisebot @ git+https://github.com/fluxuscode/sukarise-bot-sdk.gi
 
 ## Происхождение кода
 
-SDK `sukarisebot` создан по принципу clean-room design. Он написан самостоятельно под протокол
-SukaRise и не связан с Pocket Worlds и её проектом Highrise: не их продукт и не одобрен ими.
+SDK `slayrisebot` создан по принципу clean-room design. Он написан самостоятельно под протокол
+SlayRise и не связан с Pocket Worlds и её проектом Highrise: не их продукт и не одобрен ими.
 Имена полей и формат кадров совпадают с официальным Python SDK Highrise, это сделано для переноса кода.
 
 ## Разработка

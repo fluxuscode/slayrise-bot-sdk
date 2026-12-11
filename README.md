@@ -1,8 +1,8 @@
 **English** | [Русский](README.ru.md) | [Português (Brasil)](README.pt-BR.md)
 
-# SukaRiseBot
+# SlayRiseBot
 
-An asynchronous, fully typed **Python SDK for SukaRise bots**. A bot joins a room over a
+An asynchronous, fully typed **Python SDK for SlayRise bots**. A bot joins a room over a
 websocket, reads the chat and the room's events, walks, talks, moderates, receives tips,
 answers direct messages and runs its own small economy with a wallet. All of it is plain
 Python with editor hints and strict types.
@@ -10,7 +10,7 @@ Python with editor hints and strict types.
 ```python
 import random
 
-from sukarisebot import Bot, Context, Location, User, command
+from slayrisebot import Bot, Context, Location, User, command
 
 
 class Greeter(Bot):
@@ -44,35 +44,39 @@ if __name__ == "__main__":
 ## Requirements
 
 - Python **3.13** or newer;
-- a SukaRise account with an active **PREMIUM** subscription (the bot's owner);
+- a SlayRise account with an active **PREMIUM** subscription (the bot's owner);
 - the `aiohttp` dependency is installed automatically.
 
 ## Installation
 
-The repository is public: you need neither a GitHub account nor `gh`. The package is not on
-PyPI yet, so install it from the repository:
+Install from the private GitHub repository using an account with repository access. Authenticate Git
+locally first.
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate        # Windows (PowerShell): .venv\Scripts\Activate.ps1
-pip install "sukarisebot @ git+https://github.com/fluxuscode/sukarise-bot-sdk.git"
+pip install --upgrade "slayrisebot @ git+https://github.com/fluxuscode/slayrise-bot-sdk.git"
 ```
 
-To get a specific version, append `@v0.2.0` (a tag name) to the address, or download a `.whl`
-file from the [Releases](https://github.com/fluxuscode/sukarise-bot-sdk/releases) page and
-install it with `pip install file-name.whl`.
+To pin a published version, add its tag to the Git URL. When a wheel is available on the
+[Releases](https://github.com/fluxuscode/slayrise-bot-sdk/releases) page, you can install it with pip.
+
+Use `slayrisebot` for Python imports and CLI commands. Set `SLAYRISEBOT_URL` to use a custom gateway.
 
 ## Quick start
 
-1. In the SukaRise personal cabinet open the **"Bots"** section, create a bot and save its
+> The production SlayRise bot gateway is currently disabled. Use the local test harness to try the
+> SDK. The steps for connecting to a room apply once the gateway is enabled.
+
+1. In the SlayRise personal cabinet open the **"Bots"** section, create a bot and save its
    token (`srbot_…`): it is shown only once.
 2. In your room's settings find the bot by name and add it as a **designer** (and as a
    **moderator** if the bot is going to moderate).
 3. Start the bot, passing the token and the room ID:
 
    ```bash
-   export SUKARISEBOT_TOKEN="srbot_..."
-   export SUKARISEBOT_ROOM_ID="room-..."
+   export SLAYRISEBOT_TOKEN="srbot_..."
+   export SLAYRISEBOT_ROOM_ID="room-..."
    python examples/greeter.py
    ```
 
@@ -119,7 +123,7 @@ a visit log and a tip-collecting bot. The history of changes is in [CHANGELOG.md
 | Direct messages | yes | yes |
 | Wallet, wardrobe, outfit, purchases for gold | yes | yes |
 
-Not available to bots on the SukaRise server: paired emotes, changing rights in a room
+Not available to bots on the SlayRise server: paired emotes, changing rights in a room
 (`set_privileges` always refuses), voice chat, the backpack, paid room services, moving people
 to another room, media messages.
 
@@ -133,8 +137,8 @@ English and are passed on as they are.
 
 ## Origin of the code
 
-The `sukarisebot` SDK was made on the clean-room design principle. It was written independently
-for the SukaRise protocol and is not affiliated with Pocket Worlds or its Highrise project: it is
+The `slayrisebot` SDK was made on the clean-room design principle. It was written independently
+for the SlayRise protocol and is not affiliated with Pocket Worlds or its Highrise project: it is
 not their product and is not endorsed by them. The field names and the frame format match the
 official Highrise Python SDK, which is done so that code can be ported.
 

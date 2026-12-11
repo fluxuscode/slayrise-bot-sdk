@@ -12,8 +12,8 @@
 
 ## Подключение
 
-Бот открывает **websocket** по адресу шлюза (по умолчанию `wss://production-portal-refb.sukarise.ru/web/botapi`,
-переопределяется аргументом `url` или переменной `SUKARISEBOT_URL`). Метод — `GET` с
+Бот открывает **websocket** по адресу шлюза (по умолчанию `wss://production-portal-refb.slayrise.io/web/botapi`,
+переопределяется аргументом `url` или переменной `SLAYRISEBOT_URL`). Метод — `GET` с
 обновлением до websocket.
 
 | Что | Где | Значение |
@@ -96,7 +96,7 @@ HTTP-ошибкой до обновления до websocket.
 | `teleport_user` | `TeleportRequest` | `teleport` | `user_id`, `destination` | `TeleportResponse` |
 | `list_room_users` | `GetRoomUsersRequest` | `info` | — | `GetRoomUsersResponse` (`content`: пары «пользователь, положение») |
 | `privileges` | `GetRoomPrivilegeRequest` | `info` | `user_id` | `GetRoomPrivilegeResponse` (`content`: `moderator`, `designer`) |
-| `set_privileges` | `ChangeRoomPrivilegeRequest` | `moderate` | `user_id`, `permissions` (`moderator`, `designer`) | `ChangeRoomPrivilegeResponse` (на SukaRise — всегда отказ) |
+| `set_privileges` | `ChangeRoomPrivilegeRequest` | `moderate` | `user_id`, `permissions` (`moderator`, `designer`) | `ChangeRoomPrivilegeResponse` (на SlayRise — всегда отказ) |
 | `moderate`, `kick`, `ban`, `unban`, `mute` | `ModerateRoomRequest` | `moderate` | `user_id`, `moderation_action`, `action_length` | `ModerateRoomResponse` |
 | `tip` | `TipUserRequest` | `tip` | `user_id`, `gold_bar` | `TipUserResponse` (`result`: `success` или `insufficient_funds`) |
 | `buy_item` | `BuyItemRequest` | `shop` | `item_id` | `BuyItemResponse` (`result`) |

@@ -7,7 +7,7 @@
 хранить, сравнивать (`==`) и использовать как ключи словаря. Названия полей совпадают с
 официальным SDK Highrise, поэтому код, написанный под тот SDK, читается так же.
 
-Все классы импортируются из пакета: `from sukarisebot import User, Position, ChatEvent`.
+Все классы импортируются из пакета: `from slayrisebot import User, Position, ChatEvent`.
 
 ## Допустимые значения (литералы)
 
@@ -25,7 +25,7 @@
 
 ### `User`
 
-Пользователь SukaRise: игрок или другой бот.
+Пользователь SlayRise: игрок или другой бот.
 
 | Поле | Тип | Описание |
 |---|---|---|
@@ -62,7 +62,7 @@
 сидит на мебели. Различайте варианты через `isinstance` или `match`:
 
 ```python
-from sukarisebot import AnchorPosition, Location, Position
+from slayrisebot import AnchorPosition, Location, Position
 
 
 def describe(location: Location) -> str:

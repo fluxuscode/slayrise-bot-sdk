@@ -6,11 +6,14 @@
 запустите первый скрипт. Если что-то не получилось, загляните в
 [«Ошибки и отказы»](errors.md) и [FAQ](faq.md).
 
+> На проде SlayRise шлюз ботов пока выключен. Проверить SDK можно локально через тестовый стенд. Шаги
+> для входа в комнату применимы после включения шлюза.
+
 ## Что понадобится
 
 | Что | Зачем |
 |---|---|
-| Аккаунт SukaRise с активной подпиской **PREMIUM** | Боты — функция PREMIUM. Без подписки ключ бота не создать, а созданный ключ перестаёт подключаться (после продления снова работает). |
+| Аккаунт SlayRise с активной подпиской **PREMIUM** | Боты — функция PREMIUM. Без подписки ключ бота не создать, а созданный ключ перестаёт подключаться (после продления снова работает). |
 | Комната, в которой вы можете добавлять дизайнеров и модераторов | Бот входит в комнату только по приглашению владельца. |
 | Python **3.13** или новее | SDK использует возможности последних версий языка. |
 
@@ -25,25 +28,29 @@ source .venv/bin/activate
 # Windows (PowerShell): .venv\Scripts\Activate.ps1
 ```
 
-Установите пакет из репозитория (он открытый, учётная запись GitHub не нужна):
+Установите пакет из приватного репозитория. Нужен доступ с вашего аккаунта GitHub и настроенная
+авторизация Git.
 
 ```bash
-pip install "sukarisebot @ git+https://github.com/fluxuscode/sukarise-bot-sdk.git"
+pip install --upgrade "slayrisebot @ git+https://github.com/fluxuscode/slayrise-bot-sdk.git"
 ```
 
-Нужна определённая версия: добавьте к адресу `@v0.2.0` (имя тега) либо скачайте файл `.whl` со
-страницы [Releases](https://github.com/fluxuscode/sukarise-bot-sdk/releases) и установите его
-командой `pip install имя-файла.whl`. В PyPI пакета пока нет.
+Чтобы закрепить опубликованную версию, добавьте её тег к URL репозитория. Если на странице
+[Releases](https://github.com/fluxuscode/slayrise-bot-sdk/releases) доступен wheel, его можно
+установить через pip.
+
+Для импорта в Python и запуска из командной строки используйте `slayrisebot`. Свой адрес шлюза
+можно передать через `SLAYRISEBOT_URL`.
 
 Единственная зависимость — `aiohttp`; она подтянется сама. Проверка:
 
 ```bash
-python -c "import sukarisebot; print(sukarisebot.__version__)"
+python -c "import slayrisebot; print(slayrisebot.__version__)"
 ```
 
 ## Шаг 2. Создайте бота в личном кабинете
 
-1. Откройте личный кабинет SukaRise и перейдите в раздел **«Боты»**.
+1. Откройте личный кабинет SlayRise и перейдите в раздел **«Боты»**.
 2. Введите имя бота в поле **«Имя бота»** и нажмите **«Создать бота»**. Имя —
    это логин бота в игре, оно проверяется как ник игрока: от 3 до 32 символов,
    латиница, цифры и `_ . -`, и оно не должно быть занято.
@@ -87,7 +94,7 @@ python -c "import sukarisebot; print(sukarisebot.__version__)"
 Создайте файл `greeter.py`:
 
 ```python
-from sukarisebot import Bot, Location, User
+from slayrisebot import Bot, Location, User
 
 
 class Greeter(Bot):
@@ -105,28 +112,28 @@ if __name__ == "__main__":
 Linux и macOS:
 
 ```bash
-export SUKARISEBOT_TOKEN="srbot_..."
-export SUKARISEBOT_ROOM_ID="room-..."
+export SLAYRISEBOT_TOKEN="srbot_..."
+export SLAYRISEBOT_ROOM_ID="room-..."
 python greeter.py
 ```
 
 Windows, PowerShell:
 
 ```powershell
-$env:SUKARISEBOT_TOKEN = "srbot_..."
-$env:SUKARISEBOT_ROOM_ID = "room-..."
+$env:SLAYRISEBOT_TOKEN = "srbot_..."
+$env:SLAYRISEBOT_ROOM_ID = "room-..."
 python greeter.py
 ```
 
 Windows, cmd:
 
 ```bat
-set SUKARISEBOT_TOKEN=srbot_...
-set SUKARISEBOT_ROOM_ID=room-...
+set SLAYRISEBOT_TOKEN=srbot_...
+set SLAYRISEBOT_ROOM_ID=room-...
 python greeter.py
 ```
 
-Если нужен адрес шлюза, отличный от стандартного, задайте `SUKARISEBOT_URL`
+Если нужен адрес шлюза, отличный от стандартного, задайте `SLAYRISEBOT_URL`
 (например, для тестового сервера). Токен, комнату и адрес можно также передать
 аргументами: `Greeter().start(token="…", room_id="…", url="…")`.
 
@@ -136,11 +143,11 @@ python greeter.py
 Бота можно запустить и без собственного скрипта запуска — командой:
 
 ```bash
-python -m sukarisebot greeter:Greeter --room room-... --token srbot_...
+python -m slayrisebot greeter:Greeter --room room-... --token srbot_...
 ```
 
 (`greeter:Greeter` — «модуль:Класс»; модуль ищется в текущем каталоге. Команда
-`sukarisebot greeter:Greeter` делает то же самое.)
+`slayrisebot greeter:Greeter` делает то же самое.)
 
 ## Что дальше
 
@@ -159,7 +166,7 @@ python -m sukarisebot greeter:Greeter --room room-... --token srbot_...
 | `ConnectionRefused: invalid or revoked bot token` | Токен неверен, заменён кнопкой «Новый токен», бот выключен или удалён. Проверьте токен. |
 | `ConnectionRefused: the bot needs designer rights in the room…` | Добавьте логин бота в дизайнеры комнаты (шаг 3). |
 | Бот не входит в комнату, а в консоли повторяются предупреждения с текстом `the bot's owner needs an active PREMIUM subscription` | У владельца закончился PREMIUM. Отказ временный: бот повторяет попытки сам и подключится после продления подписки. |
-| `ConnectionRefused` с упоминанием `HTTP 404` | Неверный адрес шлюза или бот-API на сервере не включён. Бот повторяет попытки 5 минут подряд и затем завершается. Проверьте `SUKARISEBOT_URL`. |
+| `ConnectionRefused` с упоминанием `HTTP 404` | Неверный адрес шлюза или бот-API на сервере не включён. Бот повторяет попытки 5 минут подряд и затем завершается. Проверьте `SLAYRISEBOT_URL`. |
 
 Полная таблица отказов сервера — в разделе [«Ошибки и отказы»](errors.md).
 Чтобы увидеть, что происходит внутри, включите журнал:

@@ -1,9 +1,9 @@
-"""SukaRiseBot: типизированный asyncio SDK для ботов SukaRise.
+"""SlayRiseBot: типизированный asyncio SDK для ботов SlayRise.
 
-Бот — это аккаунт SukaRise, которым управляет программа через один websocket.
+Бот — это аккаунт SlayRise, которым управляет программа через один websocket.
 Наследуйте :class:`Bot`, переопределите нужные обработчики и запустите::
 
-    from sukarisebot import Bot, Location, User
+    from slayrisebot import Bot, Location, User
 
     class Greeter(Bot):
         async def on_user_join(self, user: User, position: Location) -> None:
@@ -16,7 +16,7 @@
 * :class:`Bot` — база для вашего бота: обработчики ``on_...``, команды, таймеры;
 * :class:`BotAPI` — действия бота (``bot.api``): чат, движение, модерация, чаевые, сообщения;
 * модели данных — :class:`User`, :class:`Position`, :class:`Item` и классы событий ``*Event``;
-* исключения — :class:`SukaRiseError` и его потомки;
+* исключения — :class:`SlayRiseError` и его потомки;
 * :class:`JsonStore` — хранилище данных между запусками;
 * :class:`Harness` — тестирование бота без сервера.
 
@@ -37,7 +37,7 @@ from .errors import (
     RateLimited,
     RequestTimeout,
     ResponseError,
-    SukaRiseError,
+    SlayRiseError,
 )
 from .models import (
     FACINGS,
@@ -79,7 +79,7 @@ from .room import Room
 from .storage import JsonStore, JsonValue
 from .testing import Harness, RecordingRequester, Sent
 
-__version__ = "0.3.0"
+__version__ = "0.4.0"
 """Версия SDK."""
 
 __all__ = [
@@ -138,7 +138,7 @@ __all__ = [
     "RoomUser",
     "Sent",
     "SessionMetadata",
-    "SukaRiseError",
+    "SlayRiseError",
     "TipEvent",
     "User",
     "UserJoinedEvent",

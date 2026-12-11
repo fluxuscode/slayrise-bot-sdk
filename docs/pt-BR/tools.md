@@ -20,7 +20,7 @@ O `bot.room` (a classe `Room`) responde à pergunta "quem está na sala agora e 
 | `room.seeded` | `True` se a lista tem todos que estão na sala, e não só os vistos entrando |
 
 ```python
-from sukarisebot import Bot, Context, command
+from slayrisebot import Bot, Context, command
 
 
 class Finder(Bot):
@@ -45,7 +45,7 @@ cada um está de pé ou sentado, sobrescreva `on_user_move`. O corpo do manipula
 vazio:
 
 ```python
-from sukarisebot import Bot, Location, User
+from slayrisebot import Bot, Location, User
 
 
 class Tracker(Bot):
@@ -70,7 +70,7 @@ inscreve nas entradas e saídas das pessoas, até que você mesmo sobrescreva os
 
 O modo é para bots que só escutam: eles não geram tráfego extra. Para um exemplo veja
 [`examples/clean_room.py`](../../examples/clean_room.py). Pela linha de comando:
-`python -m sukarisebot module:Class --clean-room`.
+`python -m slayrisebot module:Class --clean-room`.
 
 ## `JsonStore`: dados entre execuções
 
@@ -81,7 +81,7 @@ JSON" em um único arquivo.
 ```python
 from pathlib import Path
 
-from sukarisebot import Bot, Context, JsonStore, JsonValue, Location, User, command
+from slayrisebot import Bot, Context, JsonStore, JsonValue, Location, User, command
 
 
 def add_visit(old: JsonValue, username: str) -> JsonValue:
@@ -138,7 +138,7 @@ cliente `aiohttp` compartilhado, o `bot.http`. Ele é criado no primeiro uso, fe
 o bot para, e cada requisição tem um tempo limite de 10 segundos.
 
 ```python
-from sukarisebot import Bot, Context, command
+from slayrisebot import Bot, Context, command
 
 
 class Rates(Bot):
@@ -159,7 +159,7 @@ Use-o em vez de criar um cliente em cada manipulador.
 você mesmo:
 
 ```python
-from sukarisebot import Item, outfit_problems
+from slayrisebot import Item, outfit_problems
 
 items = [Item(type="clothing", amount=1, id="shirt-n_plaid_blackwhite")]
 for problem in outfit_problems(items):
@@ -196,16 +196,16 @@ Você pode iniciar um bot sem um script de inicialização próprio, como o coma
 `highrise`:
 
 ```bash
-python -m sukarisebot examples.dice:Dice --room room-... --token srbot_...
-sukarisebot examples.dice:Dice --clean-room
+python -m slayrisebot examples.dice:Dice --room room-... --token srbot_...
+slayrisebot examples.dice:Dice --clean-room
 ```
 
 | Parâmetro | Descrição |
 |---|---|
 | `module:Class` | o bot no formato "nome do módulo, dois-pontos, nome da classe"; o módulo é procurado no diretório atual e por um `import` comum |
-| `--room ID` | o identificador da sala (ou a variável `SUKARISEBOT_ROOM_ID`) |
-| `--token TOKEN` | o token do bot (ou a variável `SUKARISEBOT_TOKEN`) |
-| `--url URL` | o endereço do gateway (ou a variável `SUKARISEBOT_URL`) |
+| `--room ID` | o identificador da sala (ou a variável `SLAYRISEBOT_ROOM_ID`) |
+| `--token TOKEN` | o token do bot (ou a variável `SLAYRISEBOT_TOKEN`) |
+| `--url URL` | o endereço do gateway (ou a variável `SLAYRISEBOT_URL`) |
 | `--clean-room` | o modo "sala limpa" |
 | `--log-level LEVEL` | `DEBUG`, `INFO` (o padrão), `WARNING` ou `ERROR`; qualquer outro valor é um erro de uso |
 

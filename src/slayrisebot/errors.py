@@ -1,9 +1,9 @@
 """Исключения SDK.
 
-Каждая ошибка, которую создаёт сам SDK, наследует :class:`SukaRiseError`, поэтому
-один ``except SukaRiseError`` ловит их все. Иерархия::
+Каждая ошибка, которую создаёт сам SDK, наследует :class:`SlayRiseError`, поэтому
+один ``except SlayRiseError`` ловит их все. Иерархия::
 
-    SukaRiseError
+    SlayRiseError
     ├── ConnectionRefused   сервер не пустил бота или оборвал сессию насовсем
     ├── ResponseError       сервер отказал в конкретном запросе
     │   └── RateLimited     отказ из-за лимита частоты (запрос не выполнялся)
@@ -16,7 +16,7 @@
 """
 
 
-class SukaRiseError(Exception):
+class SlayRiseError(Exception):
     """Базовый класс всех ошибок SDK.
 
     Ловите его, когда нужно обработать любую ошибку бота разом. Ошибки самого
@@ -25,7 +25,7 @@ class SukaRiseError(Exception):
     """
 
 
-class ConnectionRefused(SukaRiseError):
+class ConnectionRefused(SlayRiseError):
     """Сервер не принял подключение или навсегда оборвал сессию.
 
     Исключение выходит из :meth:`Bot.run` и :meth:`Bot.start`, когда бот
@@ -56,7 +56,7 @@ class ConnectionRefused(SukaRiseError):
         """``True``: повтор ничего не изменит. ``False``: отказ временный."""
 
 
-class ResponseError(SukaRiseError):
+class ResponseError(SlayRiseError):
     """Сервер отказал в одном запросе; соединение при этом остаётся рабочим.
 
     Типичные причины: у бота нет прав модератора, пользователя нет в комнате,
@@ -86,7 +86,7 @@ class RateLimited(ResponseError):
     """
 
 
-class RequestTimeout(SukaRiseError):
+class RequestTimeout(SlayRiseError):
     """Сервер не ответил на запрос за отведённое время (10 секунд по умолчанию).
 
     Запрос мог всё же дойти и выполниться: ответа просто не пришло. Если действие
@@ -95,7 +95,7 @@ class RequestTimeout(SukaRiseError):
     """
 
 
-class NotConnected(SukaRiseError):
+class NotConnected(SlayRiseError):
     """Действие вызвано, когда у бота нет живого соединения.
 
     Возникает при обращении к ``bot.api`` вне работающего бота, при запросе
@@ -103,7 +103,7 @@ class NotConnected(SukaRiseError):
     """
 
 
-class ProtocolError(SukaRiseError):
+class ProtocolError(SlayRiseError):
     """Сервер прислал кадр, который SDK не умеет читать.
 
     Одиночный непонятный кадр SDK пропускает и пишет предупреждение в журнал.
@@ -112,7 +112,7 @@ class ProtocolError(SukaRiseError):
     """
 
 
-class InvalidArgument(SukaRiseError, ValueError):
+class InvalidArgument(SlayRiseError, ValueError):
     """Аргумент заведомо неверен, поэтому запрос не отправлялся вовсе.
 
     SDK проверяет аргументы до отправки: пустой текст, неизвестную реакцию,

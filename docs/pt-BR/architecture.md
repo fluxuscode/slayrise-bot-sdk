@@ -9,8 +9,8 @@ manipulador "trava", quando a conexão cai, quando o bot espera uma resposta.
 
 ## Visão geral
 
-Um bot é uma conta do SukaRise controlada por um programa. O programa mantém **um único
-websocket** com o gateway de bots do SukaRise. Por ele passam quadros nos dois sentidos: objetos
+Um bot é uma conta do SlayRise controlada por um programa. O programa mantém **um único
+websocket** com o gateway de bots do SlayRise. Por ele passam quadros nos dois sentidos: objetos
 JSON com o campo `_type`.
 
 ```mermaid
@@ -23,7 +23,7 @@ flowchart LR
         A -- "request(...)" --> E
         E -- "eventos" --> B
     end
-    E <-- "websocket<br/>quadros JSON" --> G["Gateway de bots do SukaRise"]
+    E <-- "websocket<br/>quadros JSON" --> G["Gateway de bots do SlayRise"]
     G <--> R["Sala<br/>(2D ou 3D)"]
 ```
 
@@ -33,7 +33,7 @@ flowchart LR
   Cada método é uma requisição ao servidor.
 - O **`Engine`** é a parte de baixo nível: mantém o websocket, numera as requisições, espera as
   respostas, recebe os eventos e reconecta.
-- O gateway do SukaRise transforma as requisições do bot em ações na sala e os eventos da sala
+- O gateway do SlayRise transforma as requisições do bot em ações na sala e os eventos da sala
   em quadros para o bot. Na sala o bot se comporta como um jogador: tem conta, posição e
   aparência, e segue as mesmas regras que uma pessoa.
 
@@ -51,12 +51,12 @@ flowchart LR
 | `storage.py` | `JsonStore`: dados entre execuções | Opcional |
 | `outfit.py` | A verificação da roupa | Raramente |
 | `testing.py` | `Harness`: testes sem servidor | Nos testes |
-| `cli.py`, `__main__.py` | Início com `python -m sukarisebot` | Para iniciar um bot |
+| `cli.py`, `__main__.py` | Início com `python -m slayrisebot` | Para iniciar um bot |
 | `engine.py` | `Engine`: websocket, fila, reconexão, keepalive | Não |
 | `protocol.py` | Codificação e decodificação dos quadros | Não |
 | `limits.py` | O limitador de frequência das requisições | Não |
 
-Tudo o que é necessário para trabalhar é exportado pelo pacote: `from sukarisebot import Bot, ...`.
+Tudo o que é necessário para trabalhar é exportado pelo pacote: `from slayrisebot import Bot, ...`.
 
 ## A vida de um bot: do início ao fim
 
@@ -151,7 +151,7 @@ manipuladores `on_...` e os comandos o verão quando chegar a vez dele na fila.
 
 Todo manipulador, comando e temporizador executa sob proteção: uma exceção não para nem o
 despachante nem o bot. Ela é passada a **`on_error(error, event)`**; por padrão é escrita no log
-`sukarisebot` com o traceback. Se o próprio `on_error` falhar, isso também vai para o log e o bot
+`slayrisebot` com o traceback. Se o próprio `on_error` falhar, isso também vai para o log e o bot
 continua.
 
 ## Assinaturas de eventos
@@ -218,7 +218,7 @@ sequenceDiagram
 ### Limites de frequência
 
 O servidor informa o orçamento em `SessionMetadata.rate_limits`: pares de "requisições por
-segundos" por categoria. Valores típicos do gateway do SukaRise:
+segundos" por categoria. Valores típicos do gateway do SlayRise:
 
 | Categoria | Quais métodos | Limite |
 |---|---|---|
@@ -265,7 +265,7 @@ conecta quando a assinatura for renovada. Já um bot cujo token foi revogado ter
 A resposta HTTP 404 é um caso especial. Enquanto o servidor é atualizado, a rota da API de bots
 pode sumir por alguns segundos, por isso o 404 é repetido. Mas se o gateway responder 404 por
 mais de 5 minutos seguidos (o parâmetro `not_found_grace` do `Engine`), o endereço está errado:
-`run()` termina com `ConnectionRefused` e uma dica para verificar `SUKARISEBOT_URL`.
+`run()` termina com `ConnectionRefused` e uma dica para verificar `SLAYRISEBOT_URL`.
 
 Se um bot é iniciado de dois lugares ao mesmo tempo com o mesmo token, a **nova** conexão vence, e
 a antiga recebe uma recusa definitiva "This bot connected from another place". Assim dois

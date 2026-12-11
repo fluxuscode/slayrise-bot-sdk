@@ -17,14 +17,14 @@ run anything. This page explains what has been done for that and how to turn the
 | **The description format** | The descriptions are written with reStructuredText fields: `:param name:`, `:returns:`, `:raises Exception:`. PyCharm (its default format) and Pylance understand them. |
 | **Literals** | `Reaction`, `GoldBar`, `Facing`, `ModerationAction` are lists of allowed strings. The editor offers them as you type and a checker catches a typo. |
 | **Descriptions of model fields** | The fields of `User`, `Position`, `ChatEvent` and the rest have a description: hover over `user.username`. |
-| **`__all__`** | The package lists explicitly what it exports, so the autocompletion of `from sukarisebot import …` shows only what is needed. |
+| **`__all__`** | The package lists explicitly what it exports, so the autocompletion of `from slayrisebot import …` shows only what is needed. |
 | **Strict checking** | The SDK itself passes `mypy --strict` and `pyright` in `strict` mode: types do not "leak" into your code as `Any`. |
 
 ## PyCharm
 
 1. **Interpreter.** Python 3.13 or newer is needed. Open **Settings → Project → Python
    Interpreter** and make sure the environment the SDK is installed into is selected
-   (`pip install -e .`). If PyCharm underlines `import sukarisebot` as unresolved, the wrong
+   (`pip install -e .`). If PyCharm underlines `import slayrisebot` as unresolved, the wrong
    interpreter is selected.
 2. **PyCharm version.** The SDK uses Python 3.12+ syntax: the `type X = …` statement and type
    parameters in functions (`async def wait_for[E: Event](…)`). Modern versions of PyCharm
@@ -102,7 +102,7 @@ typeCheckingMode = "strict"
 ## What types suggest: examples
 
 ```python
-from sukarisebot import Bot, Position, User
+from slayrisebot import Bot, Position, User
 
 
 class Demo(Bot):
@@ -121,7 +121,7 @@ them at run time: an `InvalidArgument` with a clear text.
 covered all the variants:
 
 ```python
-from sukarisebot import AnchorPosition, Location, Position
+from slayrisebot import AnchorPosition, Location, Position
 
 
 def describe(location: Location) -> str:
@@ -138,7 +138,7 @@ def describe(location: Location) -> str:
 type `object`. Before using a value, narrow its type with a check:
 
 ```python
-from sukarisebot import Bot
+from slayrisebot import Bot
 
 
 class Counter(Bot):
@@ -153,7 +153,7 @@ class Counter(Bot):
 
 | Symptom | Possible cause and solution |
 |---|---|
-| `import sukarisebot` is underlined as unresolved | The editor uses a different interpreter from the one the SDK is installed into. Select the right one or run `pip install -e .` in the current environment. |
+| `import slayrisebot` is underlined as unresolved | The editor uses a different interpreter from the one the SDK is installed into. Select the right one or run `pip install -e .` in the current environment. |
 | Autocompletion does not show the `self.api.` methods | The editor did not infer the type of `self.api`. Make sure the class inherits `Bot` and that the interpreter is selected correctly. |
 | Descriptions are not displayed | Install the SDK as a package (`pip install -e .`), not by copying files, so that `py.typed` is next to it. In PyCharm check the description format (reStructuredText). |
 | Errors highlighted on `type X = …` and `def f[T]()` | The editor is older than the Python 3.12 syntax. Update the editor. |

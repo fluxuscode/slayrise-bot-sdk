@@ -1,4 +1,4 @@
-"""Fluxus - ведущий вашей комнаты SukaRise: игры, профили, танцы, почта и характер.
+"""Fluxus - ведущий вашей комнаты SlayRise: игры, профили, танцы, почта и характер.
 
 Один файл, один бот. Он живёт в комнате как обычный гость и общается через чат,
 шёпот и личные сообщения.
@@ -24,10 +24,10 @@
   Владелец       !say !setrules !give !status !shutdown (только владельцу комнаты).
 
 ЗАПУСК
-  1. Установите SDK (из каталога sdk/python):   pip install -e .
+  1. Установите SDK (из корня репозитория):   pip install -e .
   2. Задайте токен бота (из личного кабинета, раздел «Боты»):
-         PowerShell:  $env:SUKARISEBOT_TOKEN = "srbot_..."
-         bash:        export SUKARISEBOT_TOKEN=srbot_...
+         PowerShell:  $env:SLAYRISEBOT_TOKEN = "srbot_..."
+         bash:        export SLAYRISEBOT_TOKEN=srbot_...
      Либо просто запустите файл: токен спросят при запуске (ввод скрыт).
   3. python fluxus_bot.py
 
@@ -35,7 +35,7 @@
   Ответы на команды в шёпоте идут шёпотом, в общем чате - в общий чат.
   Данные (профили, почта, правила) лежат рядом с файлом: fluxus_data.json.
 
-Переменные окружения: SUKARISEBOT_TOKEN, SUKARISEBOT_ROOM_ID, SUKARISEBOT_URL и
+Переменные окружения: SLAYRISEBOT_TOKEN, SLAYRISEBOT_ROOM_ID, SLAYRISEBOT_URL и
 FLUXUS_DATA (путь к файлу данных, если он не должен лежать рядом с ботом).
 Токен в файл не вписывайте: это пароль бота.
 """
@@ -58,7 +58,11 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import cast
 
-from sukarisebot import (
+from slayrisebot import (
+    DEFAULT_URL,
+    ENV_ROOM_ID,
+    ENV_TOKEN,
+    ENV_URL,
     AnchorPosition,
     Bot,
     ConnectionRefused,
@@ -82,10 +86,8 @@ from sukarisebot import (
 # Настройки
 # --------------------------------------------------------------------------------------
 
-# Комната по умолчанию не задана: укажите её в SUKARISEBOT_ROOM_ID.
+# Комната по умолчанию не задана: укажите её в SLAYRISEBOT_ROOM_ID.
 DEFAULT_ROOM = ""
-# Адрес шлюза совпадает с DEFAULT_URL из SDK; переменная SUKARISEBOT_URL его переопределяет.
-DEFAULT_URL = "wss://production-portal-refb.sukarise.ru/web/botapi"
 DATA_FILE = Path(__file__).with_name("fluxus_data.json")
 
 BOT_NAME = "Fluxus"
@@ -1766,15 +1768,15 @@ class FluxusBot(Bot):
 
 def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
-    token = os.environ.get("SUKARISEBOT_TOKEN", "").strip()
+    token = os.environ.get(ENV_TOKEN, "").strip()
     if not token and sys.stdin.isatty():
         token = getpass.getpass("Токен бота (srbot_..., ввод скрыт): ").strip()
     if not token:
-        raise SystemExit("Нужен токен бота: задайте переменную SUKARISEBOT_TOKEN или запустите файл в терминале.")
-    room = os.environ.get("SUKARISEBOT_ROOM_ID", "").strip() or DEFAULT_ROOM
+        raise SystemExit("Нужен токен бота: задайте переменную SLAYRISEBOT_TOKEN или запустите файл в терминале.")
+    room = os.environ.get(ENV_ROOM_ID, "").strip() or DEFAULT_ROOM
     if not room:
-        raise SystemExit("Нужен ID комнаты: задайте переменную SUKARISEBOT_ROOM_ID.")
-    url = os.environ.get("SUKARISEBOT_URL", "").strip() or DEFAULT_URL
+        raise SystemExit("Нужен ID комнаты: задайте переменную SLAYRISEBOT_ROOM_ID.")
+    url = os.environ.get(ENV_URL, "").strip() or DEFAULT_URL
     data = os.environ.get("FLUXUS_DATA", "").strip()
     try:
         (FluxusBot(data) if data else FluxusBot()).start(token=token, room_id=room, url=url)

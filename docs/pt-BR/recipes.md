@@ -3,7 +3,7 @@
 # Receitas
 
 Soluções prontas para tarefas comuns. Cada receita é um bot completo; você pode salvá-lo em um
-arquivo e executá-lo (`python -m sukarisebot module:Class`). Mais exemplos estão no diretório
+arquivo e executá-lo (`python -m slayrisebot module:Class`). Mais exemplos estão no diretório
 [`examples/`](../../examples/).
 
 ## Uma saudação que lembra
@@ -14,7 +14,7 @@ execuções.
 ```python
 from pathlib import Path
 
-from sukarisebot import Bot, JsonStore, JsonValue, Location, User
+from slayrisebot import Bot, JsonStore, JsonValue, Location, User
 
 
 def count_visit(old: JsonValue) -> JsonValue:
@@ -41,7 +41,7 @@ Agradece só as **gorjetas ao bot** (e não as trocadas entre outras pessoas) e 
 ouro enviado ao bot vai para a carteira dele, e o dono o retira no painel pessoal.
 
 ```python
-from sukarisebot import Bot, CurrencyItem, Item, User
+from slayrisebot import Bot, CurrencyItem, Item, User
 
 
 class Thanks(Bot):
@@ -60,7 +60,7 @@ Uma versão mais completa, com ranking, é o [`examples/tipping_bot.py`](../../e
 Uma pessoa escreve ao bot em mensagens diretas; o bot responde à última mensagem.
 
 ```python
-from sukarisebot import Bot
+from slayrisebot import Bot
 
 
 class Receptionist(Bot):
@@ -87,7 +87,7 @@ O bot precisa ser **moderador** da sala (e não só designer).
 import time
 from collections import defaultdict, deque
 
-from sukarisebot import Bot, ResponseError, User
+from slayrisebot import Bot, ResponseError, User
 
 LIMIT = 5  # messages
 WINDOW = 10.0  # seconds
@@ -121,7 +121,7 @@ Com o comando `!copyme` o bot veste a roupa de quem pediu. Trocar a roupa é gra
 dono do bot tiver PREMIUM ativo.
 
 ```python
-from sukarisebot import Bot, Context, InvalidArgument, ResponseError, command
+from slayrisebot import Bot, Context, InvalidArgument, ResponseError, command
 
 
 class Mirror(Bot):
@@ -144,7 +144,7 @@ Quando um jogador senta em um móvel, o bot senta no assento vizinho do mesmo m�
 livre). Mostra como trabalhar com `Location`.
 
 ```python
-from sukarisebot import AnchorPosition, Bot, Location, ResponseError, User
+from slayrisebot import AnchorPosition, Bot, Location, ResponseError, User
 
 
 class Companion(Bot):
@@ -161,7 +161,7 @@ class Companion(Bot):
 ## Um aviso em horário programado
 
 ```python
-from sukarisebot import Bot, every
+from slayrisebot import Bot, every
 
 
 class Herald(Bot):
@@ -175,7 +175,7 @@ class Herald(Bot):
 Um bot avisa o outro pelo canal oculto (os jogadores não veem):
 
 ```python
-from sukarisebot import Bot, Context, command
+from slayrisebot import Bot, Context, command
 
 
 class Boss(Bot):
@@ -197,7 +197,7 @@ tarefa). Os dois precisam estar na mesma sala.
 ## Uma requisição a um serviço externo
 
 ```python
-from sukarisebot import Bot, Context, command
+from slayrisebot import Bot, Context, command
 
 
 class Fact(Bot):

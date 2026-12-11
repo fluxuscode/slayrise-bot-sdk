@@ -6,8 +6,8 @@ import asyncio
 
 import pytest
 
-from sukarisebot import Bot, InvalidArgument, MessageEvent
-from sukarisebot.testing import Harness
+from slayrisebot import Bot, InvalidArgument, MessageEvent
+from slayrisebot.testing import Harness
 
 
 def run(coro: object) -> None:

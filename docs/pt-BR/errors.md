@@ -11,10 +11,10 @@ tabela das recusas que o servidor envia: ao conectar e em requisições individu
 
 ## Hierarquia das exceções
 
-Todos os erros do SDK herdam `SukaRiseError`, então `except SukaRiseError` pega todos eles.
+Todos os erros do SDK herdam `SlayRiseError`, então `except SlayRiseError` pega todos eles.
 
 ```text
-SukaRiseError
+SlayRiseError
 ├── ConnectionRefused
 ├── ResponseError
 │   └── RateLimited
@@ -37,7 +37,7 @@ SukaRiseError
 ## Como tratar
 
 ```python
-from sukarisebot import Bot, Context, InvalidArgument, NotConnected, RequestTimeout, ResponseError, command
+from slayrisebot import Bot, Context, InvalidArgument, NotConnected, RequestTimeout, ResponseError, command
 
 
 class Careful(Bot):
@@ -105,7 +105,7 @@ Com `reconnect=False` a exceção é lançada nos dois casos, inclusive numa rec
 | `The room could not be joined right now` | Um erro temporário na entrada. | Nada: o SDK tenta de novo. | repete |
 | `Authentication is temporarily unavailable` | Um erro temporário na verificação do token. | Nada: o SDK tenta de novo. | repete |
 | `The server is restarting` | O servidor está reiniciando. | Nada: o SDK tenta de novo. | repete |
-| HTTP 404 | Esse endereço não existe: um `SUKARISEBOT_URL` errado, ou a API de bots não está ligada ao servidor web. Enquanto o servidor é atualizado, a rota pode sumir por um instante, por isso o SDK continua tentando, mas por no máximo 5 minutos seguidos. | Verifique o endereço. | repete e depois termina |
+| HTTP 404 | Esse endereço não existe: um `SLAYRISEBOT_URL` errado, ou a API de bots não está ligada ao servidor web. Enquanto o servidor é atualizado, a rota pode sumir por um instante, por isso o SDK continua tentando, mas por no máximo 5 minutos seguidos. | Verifique o endereço. | repete e depois termina |
 | HTTP 400, 401, 403 | A requisição foi rejeitada no nível do HTTP. | Verifique o endereço e o token. | termina |
 | HTTP 503 `too many bot connections` | O gateway está sobrecarregado de conexões. | Nada: o SDK tenta de novo. | repete |
 
@@ -136,7 +136,7 @@ Textos típicos que um bot pode ver em `error.message`:
 | `This emote needs a partner, and a bot cannot give one yet` | Emotes em par não estão disponíveis para bots. |
 | `Unknown reaction` | Uma reação desconhecida. |
 | `That gold bar is not available` / `That user cannot be tipped` / `The recipient cannot hold more` / `Tips are unavailable right now` | A gorjeta não foi enviada. Falta de ouro não é recusa: `tip` retorna `False`. |
-| `That item does not exist` / `That item is not sold to bots` / `That item is not available right now` / `That item is only for players with SukaRise PREMIUM` / `Bots can buy only items sold for gold` / `The bot cannot hold more items` / `The shop is unavailable right now` | A compra é impossível. Falta de ouro não é recusa: `buy_item` retorna `False`. |
+| `That item does not exist` / `That item is not sold to bots` / `That item is not available right now` / `That item is only for players with SlayRise PREMIUM` / `Bots can buy only items sold for gold` / `The bot cannot hold more items` / `The shop is unavailable right now` | A compra é impossível. Falta de ouro não é recusa: `buy_item` retorna `False`. |
 | `The bot's owner needs an active PREMIUM subscription to change the bot's outfit` | Trocar a roupa é proibido sem PREMIUM no dono. |
 | `Unknown item: …` / `The outfit is empty` / `The outfit has too many items` / `The outfit has an item without an id` / `The outfit is missing a … item` / `The outfit wears two … items; a bot wears one of each basic part` / `The outfit does not cover the body…` | A roupa não passou na verificação do servidor. |
 | `Bots cannot change room privileges; the room owner does that` / `Changing room privileges from bots is not available yet` | `set_privileges` sempre recusa: só o dono e a equipe mudam direitos em uma sala. |
@@ -145,13 +145,13 @@ Textos típicos que um bot pode ver em `error.message`:
 | `This request is not supported on this server` | O servidor não suporta esta operação. |
 | `Internal error` | Um erro interno do servidor. |
 
-Algumas ações **sempre** são recusadas aos bots no SukaRise: `set_privileges`, chat de voz,
+Algumas ações **sempre** são recusadas aos bots no SlayRise: `set_privileges`, chat de voz,
 mochila, serviços pagos da sala, levar pessoas para outra sala, mensagens de mídia. O SDK não
 tem métodos para elas, exceto `set_privileges`.
 
 ## Log
 
-O SDK escreve em um logger chamado `sukarisebot`. Para ver reconexões, recusas e erros nos
+O SDK escreve em um logger chamado `slayrisebot`. Para ver reconexões, recusas e erros nos
 manipuladores, ligue a saída:
 
 ```python

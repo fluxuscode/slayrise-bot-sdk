@@ -54,7 +54,7 @@ reactions, which the client does not send there (see
 | [`teleport_user(user_id, position)`](#teleport_user) | move a person | `teleport` | 2D, 3D |
 | [`list_room_users()`](#list_room_users) | who is in the room and where | `info` | 2D, 3D |
 | [`privileges(user_id)`](#privileges) | a person's rights in the room | `info` | 2D, 3D |
-| [`set_privileges(user_id, moderator, designer)`](#set_privileges) | grant/revoke rights | `moderate` | always refused on SukaRise |
+| [`set_privileges(user_id, moderator, designer)`](#set_privileges) | grant/revoke rights | `moderate` | always refused on SlayRise |
 | [`moderate(user_id, action, seconds)`](#moderate) | kick/ban/unban/mute | `moderate` | 2D, 3D |
 | [`kick(user_id)`](#kick) | kick | `moderate` | 2D, 3D |
 | [`ban(user_id, seconds)`](#ban) | ban | `moderate` | 2D, 3D |
@@ -181,7 +181,7 @@ Send the bot walking to a point on the floor. The coordinates are finite numbers
 **±1000**; the `facing` direction is `FrontRight`, `FrontLeft`, `BackRight` or `BackLeft`.
 
 ```python
-from sukarisebot import Position
+from slayrisebot import Position
 
 await self.api.move_to(Position(5.5, 0.0, 5.5, facing="FrontLeft"))
 ```
@@ -203,7 +203,7 @@ furniture: for someone sitting, `location` is an `AnchorPosition`. The furniture
 most 128 bytes, the seat number is an integer from 0 to 255.
 
 ```python
-from sukarisebot import AnchorPosition, Bot, Location, User
+from slayrisebot import AnchorPosition, Bot, Location, User
 
 
 class Follower(Bot):
@@ -266,7 +266,7 @@ async def set_privileges(
 
 Grant or revoke moderator and designer rights (`None`: leave unchanged).
 
-> **On the SukaRise server bots cannot change rights**: only the room's owner and the staff can.
+> **On the SlayRise server bots cannot change rights**: only the room's owner and the staff can.
 > The call always ends in a `ResponseError`. The method is kept for compatibility with code
 > written for the official Highrise SDK.
 
@@ -328,7 +328,7 @@ Mute for a term: the person cannot write in the chat. The same as
 `moderate(user_id, "mute", seconds=seconds)`.
 
 ```python
-from sukarisebot import Bot, ResponseError, User
+from slayrisebot import Bot, ResponseError, User
 
 
 class Guard(Bot):
@@ -485,7 +485,7 @@ and the bot puts on *the owner's current outfit*.
 `ResponseError`: the owner has no PREMIUM, or the outfit has an item that is not in the catalog.
 
 ```python
-from sukarisebot import Bot, Context, command
+from slayrisebot import Bot, Context, command
 
 
 class Mirror(Bot):

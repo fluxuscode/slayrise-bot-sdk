@@ -3,7 +3,7 @@
 # Recipes
 
 Ready-made solutions to typical tasks. Each recipe is a complete bot; you can save it to a file
-and run it (`python -m sukarisebot module:Class`). More examples are in the
+and run it (`python -m slayrisebot module:Class`). More examples are in the
 [`examples/`](../../examples/) directory.
 
 ## A greeting that remembers
@@ -13,7 +13,7 @@ It greets newcomers differently from regular guests. It remembers visits between
 ```python
 from pathlib import Path
 
-from sukarisebot import Bot, JsonStore, JsonValue, Location, User
+from slayrisebot import Bot, JsonStore, JsonValue, Location, User
 
 
 def count_visit(old: JsonValue) -> JsonValue:
@@ -40,7 +40,7 @@ It thanks only for **tips to the bot** (not between other people) and counts the
 to the bot goes to its wallet, and the owner collects it in the personal cabinet.
 
 ```python
-from sukarisebot import Bot, CurrencyItem, Item, User
+from slayrisebot import Bot, CurrencyItem, Item, User
 
 
 class Thanks(Bot):
@@ -59,7 +59,7 @@ A fuller version with a leaderboard is [`examples/tipping_bot.py`](../../example
 A person writes to the bot in direct messages; the bot replies to the last message.
 
 ```python
-from sukarisebot import Bot
+from slayrisebot import Bot
 
 
 class Receptionist(Bot):
@@ -86,7 +86,7 @@ The bot must be a **moderator** of the room (not only a designer).
 import time
 from collections import defaultdict, deque
 
-from sukarisebot import Bot, ResponseError, User
+from slayrisebot import Bot, ResponseError, User
 
 LIMIT = 5  # messages
 WINDOW = 10.0  # seconds
@@ -120,7 +120,7 @@ On the `!copyme` command the bot puts on the outfit of whoever asked. Changing t
 while the bot's owner has an active PREMIUM.
 
 ```python
-from sukarisebot import Bot, Context, InvalidArgument, ResponseError, command
+from slayrisebot import Bot, Context, InvalidArgument, ResponseError, command
 
 
 class Mirror(Bot):
@@ -143,7 +143,7 @@ When a player sits on a piece of furniture, the bot sits on the neighbouring sea
 furniture (if it is free). It shows how to work with `Location`.
 
 ```python
-from sukarisebot import AnchorPosition, Bot, Location, ResponseError, User
+from slayrisebot import AnchorPosition, Bot, Location, ResponseError, User
 
 
 class Companion(Bot):
@@ -160,7 +160,7 @@ class Companion(Bot):
 ## An announcement on a schedule
 
 ```python
-from sukarisebot import Bot, every
+from slayrisebot import Bot, every
 
 
 class Herald(Bot):
@@ -174,7 +174,7 @@ class Herald(Bot):
 One bot tells the other through the hidden channel (players do not see it):
 
 ```python
-from sukarisebot import Bot, Context, command
+from slayrisebot import Bot, Context, command
 
 
 class Boss(Bot):
@@ -196,7 +196,7 @@ the same room.
 ## A request to an external service
 
 ```python
-from sukarisebot import Bot, Context, command
+from slayrisebot import Bot, Context, command
 
 
 class Fact(Bot):

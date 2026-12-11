@@ -11,7 +11,7 @@ esperar a resposta). Os três são declarados direto na classe do bot e não exi
 ```python
 import random
 
-from sukarisebot import Bot, Context, command
+from slayrisebot import Bot, Context, command
 
 
 class Dice(Bot):
@@ -74,7 +74,7 @@ Para a mensagem `!say hello all`: `ctx.args == ("hello", "all")`, `ctx.arg(0) ==
 `ctx.rest() == "hello all"`.
 
 ```python
-from sukarisebot import Bot, Context, command
+from slayrisebot import Bot, Context, command
 
 
 class Echo(Bot):
@@ -106,7 +106,7 @@ listados na ordem alfabética dos **nomes dos métodos**, e o `!help` vem por ú
 substituí-lo pelo seu, declare um comando `help`:
 
 ```python
-from sukarisebot import Bot, Context, command
+from slayrisebot import Bot, Context, command
 
 
 class Polite(Bot):
@@ -122,7 +122,7 @@ resposta ao `!help`. Por padrão elas estão em russo. Você pode substituí-las
 do bot o atributo `phrases`:
 
 ```python
-from sukarisebot import Bot, Phrases
+from slayrisebot import Bot, Phrases
 
 
 class English(Bot):
@@ -146,7 +146,7 @@ lança `KeyError`, que vai para `on_error`.
 ## Temporizadores: `@every`
 
 ```python
-from sukarisebot import Bot, every
+from slayrisebot import Bot, every
 
 
 class Herald(Bot):
@@ -175,7 +175,7 @@ class Herald(Bot):
 passe na verificação `check`. Ideal para "fiz uma pergunta, espero a resposta":
 
 ```python
-from sukarisebot import Bot, ChatEvent, Context, command
+from slayrisebot import Bot, ChatEvent, Context, command
 
 
 class Riddle(Bot):
@@ -233,7 +233,7 @@ não fique bloqueada. Não esqueça de guardar uma referência à tarefa e de pa
 import asyncio
 from collections.abc import Awaitable
 
-from sukarisebot import Bot, ChatEvent, Context, command
+from slayrisebot import Bot, ChatEvent, Context, command
 
 
 class Quiz(Bot):
@@ -281,7 +281,7 @@ Ambos vivem enquanto o processo roda e **não são salvos em disco**. Para dados
 sobreviver a uma reinicialização use o [`JsonStore`](tools.md#jsonstore-dados-entre-execuções).
 
 ```python
-from sukarisebot import Bot, Context, command
+from slayrisebot import Bot, Context, command
 
 
 class Counter(Bot):

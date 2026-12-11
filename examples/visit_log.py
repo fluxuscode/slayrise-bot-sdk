@@ -8,7 +8,7 @@
 
 from pathlib import Path
 
-from sukarisebot import Bot, Context, JsonStore, JsonValue, Location, User, command
+from slayrisebot import Bot, Context, JsonStore, JsonValue, Location, User, command
 
 
 def _count(old: JsonValue, username: str, field: str, amount: int) -> JsonValue:

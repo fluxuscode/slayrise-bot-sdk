@@ -17,14 +17,14 @@ SDK написан так, чтобы редактор помогал на ка�
 | **Формат описаний** | Описания оформлены полями reStructuredText: `:param имя:`, `:returns:`, `:raises Исключение:`. Их понимают PyCharm (формат по умолчанию) и Pylance. |
 | **Литералы** | `Reaction`, `GoldBar`, `Facing`, `ModerationAction` — списки допустимых строк. Редактор предлагает их при вводе, а анализатор ловит опечатку. |
 | **Описания полей моделей** | У полей `User`, `Position`, `ChatEvent` и остальных есть описание: наведите курсор на `user.username`. |
-| **`__all__`** | Пакет явно перечисляет, что экспортирует, поэтому автодополнение `from sukarisebot import …` показывает только нужное. |
+| **`__all__`** | Пакет явно перечисляет, что экспортирует, поэтому автодополнение `from slayrisebot import …` показывает только нужное. |
 | **Строгая проверка** | Сам SDK проходит `mypy --strict` и `pyright` в режиме `strict`: типы не «просачиваются» в ваш код как `Any`. |
 
 ## PyCharm
 
 1. **Интерпретатор.** Нужен Python 3.13 или новее. Откройте **Settings → Project →
    Python Interpreter** и убедитесь, что выбрано окружение, в которое установлен SDK
-   (`pip install -e .`). Если PyCharm подчёркивает `import sukarisebot` как
+   (`pip install -e .`). Если PyCharm подчёркивает `import slayrisebot` как
    неразрешённый, выбран не тот интерпретатор.
 2. **Версия PyCharm.** SDK использует синтаксис Python 3.12 и новее: инструкцию `type X = …`
    и параметры типов в функциях (`async def wait_for[E: Event](…)`). Современные версии
@@ -107,7 +107,7 @@ typeCheckingMode = "strict"
 ## Что подсказывают типы: примеры
 
 ```python
-from sukarisebot import Bot, Position, User
+from slayrisebot import Bot, Position, User
 
 
 class Demo(Bot):
@@ -126,7 +126,7 @@ class Demo(Bot):
 вы учли все варианты:
 
 ```python
-from sukarisebot import AnchorPosition, Location, Position
+from slayrisebot import AnchorPosition, Location, Position
 
 
 def describe(location: Location) -> str:
@@ -143,7 +143,7 @@ def describe(location: Location) -> str:
 тип `object`. Прежде чем использовать значение, сузьте тип проверкой:
 
 ```python
-from sukarisebot import Bot
+from slayrisebot import Bot
 
 
 class Counter(Bot):
@@ -158,7 +158,7 @@ class Counter(Bot):
 
 | Симптом | Возможная причина и решение |
 |---|---|
-| `import sukarisebot` подчёркнут как неразрешённый | В редакторе выбран другой интерпретатор, чем тот, куда установлен SDK. Выберите нужный или выполните `pip install -e .` в текущем окружении. |
+| `import slayrisebot` подчёркнут как неразрешённый | В редакторе выбран другой интерпретатор, чем тот, куда установлен SDK. Выберите нужный или выполните `pip install -e .` в текущем окружении. |
 | Автодополнение не показывает методы `self.api.` | Редактор не вывел тип `self.api`. Убедитесь, что класс наследует `Bot` и интерпретатор выбран верно. |
 | Описания не отображаются | Установите SDK именно как пакет (`pip install -e .`), а не копированием файлов, чтобы рядом лежал `py.typed`. В PyCharm проверьте формат описаний (reStructuredText). |
 | Подсветка ошибок на `type X = …` и `def f[T]()` | Редактор старше синтаксиса Python 3.12. Обновите редактор. |

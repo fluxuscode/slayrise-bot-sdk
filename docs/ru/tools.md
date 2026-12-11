@@ -20,7 +20,7 @@ HTTP-клиент, проверка наряда и запуск из коман
 | `room.seeded` | `True`, если в составе все, кто в комнате, а не только увиденные входящими |
 
 ```python
-from sukarisebot import Bot, Context, command
+from slayrisebot import Bot, Context, command
 
 
 class Finder(Bot):
@@ -44,7 +44,7 @@ class Finder(Bot):
 где кто стоит и сидит, переопределите `on_user_move`. Тело обработчика может быть пустым:
 
 ```python
-from sukarisebot import Bot, Location, User
+from slayrisebot import Bot, Location, User
 
 
 class Tracker(Bot):
@@ -69,7 +69,7 @@ SDK не подписывается и на входы-выходы людей, 
 
 Режим нужен ботам, которые только слушают: они не создают лишнего трафика. Пример —
 [`examples/clean_room.py`](../../examples/clean_room.py). Из командной строки:
-`python -m sukarisebot module:Class --clean-room`.
+`python -m slayrisebot module:Class --clean-room`.
 
 ## `JsonStore`: данные между запусками
 
@@ -80,7 +80,7 @@ SDK не подписывается и на входы-выходы людей, 
 ```python
 from pathlib import Path
 
-from sukarisebot import Bot, Context, JsonStore, JsonValue, Location, User, command
+from slayrisebot import Bot, Context, JsonStore, JsonValue, Location, User, command
 
 
 def add_visit(old: JsonValue, username: str) -> JsonValue:
@@ -137,7 +137,7 @@ class VisitCounter(Bot):
 остановке бота, и у каждого запроса таймаут 10 секунд.
 
 ```python
-from sukarisebot import Bot, Context, command
+from slayrisebot import Bot, Context, command
 
 
 class Rates(Bot):
@@ -157,7 +157,7 @@ class Rates(Bot):
 `InvalidArgument` вместо отказа сервера. Ту же проверку можно вызвать самому:
 
 ```python
-from sukarisebot import Item, outfit_problems
+from slayrisebot import Item, outfit_problems
 
 items = [Item(type="clothing", amount=1, id="shirt-n_plaid_blackwhite")]
 for problem in outfit_problems(items):
@@ -193,16 +193,16 @@ SDK не классифицирует и не считает ошибкой то
 `highrise`:
 
 ```bash
-python -m sukarisebot examples.dice:Dice --room room-... --token srbot_...
-sukarisebot examples.dice:Dice --clean-room
+python -m slayrisebot examples.dice:Dice --room room-... --token srbot_...
+slayrisebot examples.dice:Dice --clean-room
 ```
 
 | Параметр | Описание |
 |---|---|
 | `module:Class` | бот в виде «имя модуля, двоеточие, имя класса»; модуль ищется в текущем каталоге и как обычным `import` |
-| `--room ID` | идентификатор комнаты (или переменная `SUKARISEBOT_ROOM_ID`) |
-| `--token TOKEN` | токен бота (или переменная `SUKARISEBOT_TOKEN`) |
-| `--url URL` | адрес шлюза (или переменная `SUKARISEBOT_URL`) |
+| `--room ID` | идентификатор комнаты (или переменная `SLAYRISEBOT_ROOM_ID`) |
+| `--token TOKEN` | токен бота (или переменная `SLAYRISEBOT_TOKEN`) |
+| `--url URL` | адрес шлюза (или переменная `SLAYRISEBOT_URL`) |
 | `--clean-room` | режим «чистой комнаты» |
 | `--log-level LEVEL` | `DEBUG`, `INFO` (по умолчанию), `WARNING` или `ERROR`; другое значение — ошибка использования |
 

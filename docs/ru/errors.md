@@ -11,10 +11,10 @@
 
 ## Иерархия исключений
 
-Все ошибки SDK наследуют `SukaRiseError`, поэтому `except SukaRiseError` ловит их все.
+Все ошибки SDK наследуют `SlayRiseError`, поэтому `except SlayRiseError` ловит их все.
 
 ```text
-SukaRiseError
+SlayRiseError
 ├── ConnectionRefused
 ├── ResponseError
 │   └── RateLimited
@@ -37,7 +37,7 @@ SukaRiseError
 ## Как обработать
 
 ```python
-from sukarisebot import Bot, Context, InvalidArgument, NotConnected, RequestTimeout, ResponseError, command
+from slayrisebot import Bot, Context, InvalidArgument, NotConnected, RequestTimeout, ResponseError, command
 
 
 class Careful(Bot):
@@ -104,7 +104,7 @@ HTTP-отказе (например, 503); различить их можно п
 | `The room could not be joined right now` | Временная ошибка входа. | Ничего: SDK повторит. | повторяет |
 | `Authentication is temporarily unavailable` | Временная ошибка проверки токена. | Ничего: SDK повторит. | повторяет |
 | `The server is restarting` | Сервер перезапускается. | Ничего: SDK повторит. | повторяет |
-| HTTP 404 | Нет такого адреса: неверный `SUKARISEBOT_URL` или бот-API не подключён к веб-серверу. Пока сервер обновляется, маршрут может ненадолго пропасть, поэтому SDK повторяет попытки, но не дольше 5 минут подряд. | Проверьте адрес. | повторяет, потом завершается |
+| HTTP 404 | Нет такого адреса: неверный `SLAYRISEBOT_URL` или бот-API не подключён к веб-серверу. Пока сервер обновляется, маршрут может ненадолго пропасть, поэтому SDK повторяет попытки, но не дольше 5 минут подряд. | Проверьте адрес. | повторяет, потом завершается |
 | HTTP 400, 401, 403 | Запрос отклонён на уровне HTTP. | Проверьте адрес и токен. | завершается |
 | HTTP 503 `too many bot connections` | Шлюз перегружен подключениями. | Ничего: SDK повторит. | повторяет |
 
@@ -135,7 +135,7 @@ HTTP-ответах.
 | `This emote needs a partner, and a bot cannot give one yet` | Парные эмоции ботам недоступны. |
 | `Unknown reaction` | Неизвестная реакция. |
 | `That gold bar is not available` / `That user cannot be tipped` / `The recipient cannot hold more` / `Tips are unavailable right now` | Чаевые не отправлены. Нехватка золота — не отказ: `tip` возвращает `False`. |
-| `That item does not exist` / `That item is not sold to bots` / `That item is not available right now` / `That item is only for players with SukaRise PREMIUM` / `Bots can buy only items sold for gold` / `The bot cannot hold more items` / `The shop is unavailable right now` | Покупка невозможна. Нехватка золота — не отказ: `buy_item` возвращает `False`. |
+| `That item does not exist` / `That item is not sold to bots` / `That item is not available right now` / `That item is only for players with SlayRise PREMIUM` / `Bots can buy only items sold for gold` / `The bot cannot hold more items` / `The shop is unavailable right now` | Покупка невозможна. Нехватка золота — не отказ: `buy_item` возвращает `False`. |
 | `The bot's owner needs an active PREMIUM subscription to change the bot's outfit` | Без PREMIUM у владельца смена наряда запрещена. |
 | `Unknown item: …` / `The outfit is empty` / `The outfit has too many items` / `The outfit has an item without an id` / `The outfit is missing a … item` / `The outfit wears two … items; a bot wears one of each basic part` / `The outfit does not cover the body…` | Наряд не прошёл проверку сервера. |
 | `Bots cannot change room privileges; the room owner does that` / `Changing room privileges from bots is not available yet` | `set_privileges` всегда отказывает: права в комнате меняют только владелец и персонал. |
@@ -144,13 +144,13 @@ HTTP-ответах.
 | `This request is not supported on this server` | Эта операция сервером не поддерживается. |
 | `Internal error` | Внутренняя ошибка сервера. |
 
-Некоторые действия **всегда** отказывают ботам на SukaRise: `set_privileges`, голосовой
+Некоторые действия **всегда** отказывают ботам на SlayRise: `set_privileges`, голосовой
 чат, рюкзак, платные услуги комнаты, перенос людей в другую комнату, медиа-сообщения.
 SDK не предоставляет для них методов, кроме `set_privileges`.
 
 ## Журнал
 
-SDK пишет в журнал с именем `sukarisebot`. Чтобы видеть переподключения, отказы и
+SDK пишет в журнал с именем `slayrisebot`. Чтобы видеть переподключения, отказы и
 ошибки в обработчиках, включите вывод:
 
 ```python

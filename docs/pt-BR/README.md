@@ -1,8 +1,8 @@
 [English](../en/README.md) | [Русский](../ru/README.md) | **Português (Brasil)**
 
-# Documentação do SukaRiseBot
+# Documentação do SlayRiseBot
 
-O SukaRiseBot é um SDK Python assíncrono e totalmente tipado para bots do SukaRise. Esta
+O SlayRiseBot é um SDK Python assíncrono e totalmente tipado para bots do SlayRise. Esta
 documentação foi escrita para quem quer não só executar um bot, mas também entender como tudo
 funciona.
 
@@ -58,5 +58,5 @@ Se você está aqui pela primeira vez, leia nesta ordem:
 |---|---|
 | Python | 3.13 e mais novo |
 | Dependências | `aiohttp` |
-| Versão do SDK | 0.3.0 |
+| Versão do SDK | 0.4.0 |
 | Do dono do bot | uma assinatura PREMIUM ativa |

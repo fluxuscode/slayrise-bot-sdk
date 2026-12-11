@@ -24,15 +24,15 @@ from pathlib import Path
 
 import pytest
 
-import sukarisebot
-from sukarisebot import Bot, BotAPI, Harness, JsonStore, Room
+import slayrisebot
+from slayrisebot import Bot, BotAPI, Harness, JsonStore, Room
 
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
 LANGS = ("en", "ru", "pt-BR")
 SUFFIX = {"en": "", "ru": ".ru", "pt-BR": ".pt-BR"}
 NAME = {"en": "English", "ru": "Русский", "pt-BR": "Português (Brasil)"}
-SOURCES = sorted((ROOT / "src" / "sukarisebot").glob("*.py"))
+SOURCES = sorted((ROOT / "src" / "slayrisebot").glob("*.py"))
 FENCE = re.compile(r"^```(\w*)\r?\n(.*?)^```", re.S | re.M)
 SIGNATURE = re.compile(r"(async )?def \w+\(.*\)( -> [^\n]+)?\s*", re.S)
 CYRILLIC = re.compile(r"[Ѐ-ӿ]")
@@ -98,8 +98,8 @@ def anchors(page: Path) -> set[str]:
 def test_every_exported_class_and_function_has_a_description() -> None:
     missing = [
         name
-        for name in sukarisebot.__all__
-        if (inspect.isclass(obj := getattr(sukarisebot, name)) or inspect.isfunction(obj)) and not (obj.__doc__ or "").strip()
+        for name in slayrisebot.__all__
+        if (inspect.isclass(obj := getattr(slayrisebot, name)) or inspect.isfunction(obj)) and not (obj.__doc__ or "").strip()
     ]
     assert not missing, f"no description: {missing}"
 
@@ -201,7 +201,7 @@ def test_the_handler_reference_covers_every_handler(lang: str) -> None:
 @pytest.mark.parametrize("lang", LANGS)
 def test_the_models_reference_covers_every_model(lang: str) -> None:
     text = page_text(lang, "models.md")
-    models = [name for name, member in vars(sukarisebot.models).items() if dataclasses.is_dataclass(member)]
+    models = [name for name, member in vars(slayrisebot.models).items() if dataclasses.is_dataclass(member)]
     models += ["Location", "Event", "Facing", "Reaction", "GoldBar", "ModerationAction"]
     missing = [name for name in models if f"`{name}`" not in text]
     assert not missing, f"docs/{lang}/models.md lacks: {missing}"
@@ -217,7 +217,7 @@ def test_the_tools_reference_covers_the_room_and_the_store(lang: str) -> None:
 @pytest.mark.parametrize("lang", LANGS)
 def test_the_errors_page_lists_every_exception(lang: str) -> None:
     text = page_text(lang, "errors.md")
-    names = [n for n in sukarisebot.__all__ if inspect.isclass(c := getattr(sukarisebot, n)) and issubclass(c, sukarisebot.SukaRiseError)]
+    names = [n for n in slayrisebot.__all__ if inspect.isclass(c := getattr(slayrisebot, n)) and issubclass(c, slayrisebot.SlayRiseError)]
     assert "RateLimited" in names
     missing = [name for name in names if f"`{name}`" not in text]
     assert not missing, f"docs/{lang}/errors.md lacks: {missing}"

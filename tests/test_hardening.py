@@ -18,8 +18,8 @@ import pytest
 from aiohttp.test_utils import TestServer
 from fake_gateway import FakeGateway
 
-import sukarisebot
-from sukarisebot import (
+import slayrisebot
+from slayrisebot import (
     AnchorPosition,
     Bot,
     BotAPI,
@@ -32,11 +32,11 @@ from sukarisebot import (
     category_of,
     outfit_problems,
 )
-from sukarisebot.cli import main
-from sukarisebot.commands import Command, Context
-from sukarisebot.engine import Engine
-from sukarisebot.models import SessionMetadata
-from sukarisebot.testing import Harness
+from slayrisebot.cli import main
+from slayrisebot.commands import Command, Context
+from slayrisebot.engine import Engine
+from slayrisebot.models import SessionMetadata
+from slayrisebot.testing import Harness
 
 ROOT = Path(__file__).resolve().parent.parent
 TOKEN = "srbot_" + "b" * 64
@@ -300,9 +300,9 @@ def test_without_reconnect_a_temporary_http_refusal_is_raised_not_swallowed() ->
 def test_the_script_finds_a_bot_module_in_the_current_directory(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """The ``sukarisebot`` script puts its own folder on sys.path, not the current one."""
+    """The ``slayrisebot`` script puts its own folder on sys.path, not the current one."""
     (tmp_path / "cwd_bot_module.py").write_text(
-        "from sukarisebot import Bot\n\n\nclass Mine(Bot):\n    pass\n", encoding="utf-8"
+        "from slayrisebot import Bot\n\n\nclass Mine(Bot):\n    pass\n", encoding="utf-8"
     )
     monkeypatch.chdir(tmp_path)
     monkeypatch.setattr(sys, "path", [entry for entry in sys.path if entry not in ("", str(tmp_path))])
@@ -341,12 +341,12 @@ def test_the_package_version_matches_pyproject() -> None:
     text = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
     match = re.search(r'^version = "([^"]+)"', text, re.M)
     assert match is not None
-    assert sukarisebot.__version__ == match.group(1)
+    assert slayrisebot.__version__ == match.group(1)
 
 
 def test_the_changelog_has_an_entry_for_the_current_version() -> None:
     changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
-    assert f"## {sukarisebot.__version__} " in changelog
+    assert f"## {slayrisebot.__version__} " in changelog
 
 
 def test_harness_still_tracks_a_leave_without_handlers() -> None:

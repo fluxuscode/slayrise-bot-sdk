@@ -16,7 +16,7 @@
    Если нет, включите журнал (`logging.basicConfig(level=logging.INFO)`) и ищите причину
    в [таблице отказов](errors.md#отказы-при-подключении).
 5. **Ошибка в вашем коде.** Исключения не роняют бота, а уходят в `on_error` и в журнал
-   `sukarisebot` — включите журнал, чтобы их увидеть.
+   `slayrisebot` — включите журнал, чтобы их увидеть.
 
 ## `bot.room` показывает не то положение людей
 
@@ -87,7 +87,7 @@
 ```python
 import asyncio
 
-from sukarisebot import Bot
+from slayrisebot import Bot
 
 
 class First(Bot):
@@ -115,18 +115,18 @@ asyncio.run(main())
 ## Как держать бота запущенным на сервере?
 
 Запустите скрипт как системную службу, чтобы он стартовал после перезагрузки и
-перезапускался при сбое. Пример для Linux (`/etc/systemd/system/sukarisebot.service`):
+перезапускался при сбое. Пример для Linux (`/etc/systemd/system/slayrisebot.service`):
 
 ```ini
 [Unit]
-Description=SukaRise bot
+Description=SlayRise bot
 After=network-online.target
 Wants=network-online.target
 
 [Service]
 WorkingDirectory=/opt/mybot
 EnvironmentFile=/etc/mybot.env
-ExecStart=/opt/mybot/.venv/bin/python -m sukarisebot mybot:MyBot
+ExecStart=/opt/mybot/.venv/bin/python -m slayrisebot mybot:MyBot
 Restart=on-failure
 RestartSec=5
 User=mybot
@@ -135,7 +135,7 @@ User=mybot
 WantedBy=multi-user.target
 ```
 
-В `/etc/mybot.env` лежат `SUKARISEBOT_TOKEN=…` и `SUKARISEBOT_ROOM_ID=…`; права на файл —
+В `/etc/mybot.env` лежат `SLAYRISEBOT_TOKEN=…` и `SLAYRISEBOT_ROOM_ID=…`; права на файл —
 только для пользователя службы. SDK сам переподключается при обрывах связи, а
 `Restart=on-failure` перезапустит процесс после неожиданного завершения.
 

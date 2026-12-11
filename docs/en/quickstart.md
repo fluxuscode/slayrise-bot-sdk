@@ -6,11 +6,14 @@ In ten minutes you will create a bot in the personal cabinet, give it rights in 
 your first script. If something goes wrong, look at [Errors and refusals](errors.md) and the
 [FAQ](faq.md).
 
+> The production SlayRise bot gateway is currently disabled. Use the local test harness to try the
+> SDK. The steps for connecting to a room apply once the gateway is enabled.
+
 ## What you need
 
 | What | Why |
 |---|---|
-| A SukaRise account with an active **PREMIUM** subscription | Bots are a PREMIUM feature. Without a subscription a bot key cannot be created, and an existing key stops connecting (it works again after renewal). |
+| A SlayRise account with an active **PREMIUM** subscription | Bots are a PREMIUM feature. Without a subscription a bot key cannot be created, and an existing key stops connecting (it works again after renewal). |
 | A room where you can add designers and moderators | A bot enters a room only on the owner's invitation. |
 | Python **3.13** or newer | The SDK uses features of recent versions of the language. |
 
@@ -25,25 +28,27 @@ source .venv/bin/activate
 # Windows (PowerShell): .venv\Scripts\Activate.ps1
 ```
 
-Install the package from the repository (it is public, so no GitHub account is needed):
+Install from the private GitHub repository. Your GitHub account must have access, and Git must be
+authenticated.
 
 ```bash
-pip install "sukarisebot @ git+https://github.com/fluxuscode/sukarise-bot-sdk.git"
+pip install --upgrade "slayrisebot @ git+https://github.com/fluxuscode/slayrise-bot-sdk.git"
 ```
 
-To get a specific version, append `@v0.2.0` (a tag name) to the address, or download a `.whl`
-file from the [Releases](https://github.com/fluxuscode/sukarise-bot-sdk/releases) page and
-install it with `pip install file-name.whl`. The package is not on PyPI yet.
+To pin a published version, add its tag to the Git URL. When a wheel is available on the
+[Releases](https://github.com/fluxuscode/slayrise-bot-sdk/releases) page, you can install it with pip.
+
+Use `slayrisebot` for Python imports and CLI commands. Set `SLAYRISEBOT_URL` to use a custom gateway.
 
 The only dependency is `aiohttp`; it is installed automatically. To check:
 
 ```bash
-python -c "import sukarisebot; print(sukarisebot.__version__)"
+python -c "import slayrisebot; print(slayrisebot.__version__)"
 ```
 
 ## Step 2. Create a bot in the personal cabinet
 
-1. Open the SukaRise personal cabinet and go to the **"Bots"** section.
+1. Open the SlayRise personal cabinet and go to the **"Bots"** section.
 2. Type the bot's name in the **"Bot name"** field and press **"Create bot"**. The name is the
    bot's login in the game and is checked like a player's nickname: 3 to 32 characters, Latin
    letters, digits and `_ . -`, and it must not be taken.
@@ -87,7 +92,7 @@ A bot connects to a room by its identifier: a string like `room-ee3c8c43fb41e0b0
 Create a file `greeter.py`:
 
 ```python
-from sukarisebot import Bot, Location, User
+from slayrisebot import Bot, Location, User
 
 
 class Greeter(Bot):
@@ -105,28 +110,28 @@ not end up in the code.
 Linux and macOS:
 
 ```bash
-export SUKARISEBOT_TOKEN="srbot_..."
-export SUKARISEBOT_ROOM_ID="room-..."
+export SLAYRISEBOT_TOKEN="srbot_..."
+export SLAYRISEBOT_ROOM_ID="room-..."
 python greeter.py
 ```
 
 Windows, PowerShell:
 
 ```powershell
-$env:SUKARISEBOT_TOKEN = "srbot_..."
-$env:SUKARISEBOT_ROOM_ID = "room-..."
+$env:SLAYRISEBOT_TOKEN = "srbot_..."
+$env:SLAYRISEBOT_ROOM_ID = "room-..."
 python greeter.py
 ```
 
 Windows, cmd:
 
 ```bat
-set SUKARISEBOT_TOKEN=srbot_...
-set SUKARISEBOT_ROOM_ID=room-...
+set SLAYRISEBOT_TOKEN=srbot_...
+set SLAYRISEBOT_ROOM_ID=room-...
 python greeter.py
 ```
 
-If you need a gateway address other than the default one, set `SUKARISEBOT_URL` (for example,
+If you need a gateway address other than the default one, set `SLAYRISEBOT_URL` (for example,
 for a test server). The token, the room and the address can also be passed as arguments:
 `Greeter().start(token="…", room_id="…", url="…")`.
 
@@ -136,11 +141,11 @@ greets everyone who enters. You can stop it with `Ctrl+C`.
 You can also run a bot without a launch script of your own, with a command:
 
 ```bash
-python -m sukarisebot greeter:Greeter --room room-... --token srbot_...
+python -m slayrisebot greeter:Greeter --room room-... --token srbot_...
 ```
 
 (`greeter:Greeter` is "module:Class"; the module is searched for in the current directory. The
-command `sukarisebot greeter:Greeter` does the same.)
+command `slayrisebot greeter:Greeter` does the same.)
 
 ## What next
 
@@ -159,7 +164,7 @@ The most common causes:
 | `ConnectionRefused: invalid or revoked bot token` | The token is wrong, was replaced with the "New token" button, or the bot is switched off or deleted. Check the token. |
 | `ConnectionRefused: the bot needs designer rights in the room…` | Add the bot's login to the room's designers (step 3). |
 | The bot does not enter the room, and the console repeats warnings with the text `the bot's owner needs an active PREMIUM subscription` | The owner's PREMIUM has ended. The refusal is temporary: the bot keeps trying by itself and connects once the subscription is renewed. |
-| `ConnectionRefused` mentioning `HTTP 404` | A wrong gateway address, or the bot API is not enabled on the server. The bot keeps retrying for 5 minutes in a row and then finishes. Check `SUKARISEBOT_URL`. |
+| `ConnectionRefused` mentioning `HTTP 404` | A wrong gateway address, or the bot API is not enabled on the server. The bot keeps retrying for 5 minutes in a row and then finishes. Check `SLAYRISEBOT_URL`. |
 
 The full table of server refusals is in [Errors and refusals](errors.md). To see what is going
 on inside, turn on the log:

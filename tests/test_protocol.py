@@ -6,7 +6,7 @@ import json
 
 import pytest
 
-from sukarisebot import (
+from slayrisebot import (
     AnchorPosition,
     ChannelEvent,
     ChatEvent,
@@ -21,8 +21,8 @@ from sukarisebot import (
     User,
     UserJoinedEvent,
 )
-from sukarisebot.errors import ProtocolError
-from sukarisebot.protocol import (
+from slayrisebot.errors import ProtocolError
+from slayrisebot.protocol import (
     currencies,
     decode,
     encode,
@@ -123,7 +123,7 @@ def test_malformed_frames_are_protocol_errors(text: str) -> None:
 
 
 def test_tips_carry_gold_or_an_item() -> None:
-    from sukarisebot import TipEvent
+    from slayrisebot import TipEvent
 
     gold = decode('{"_type":"TipReactionEvent","sender":{"id":"u1","username":"a"},"receiver":{"id":"bot-1","username":"bot"},"item":{"type":"gold","amount":50}}')
     assert parse_event(gold) == TipEvent(User("u1", "a"), User("bot-1", "bot"), CurrencyItem("gold", 50))

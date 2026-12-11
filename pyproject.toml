@@ -3,13 +3,13 @@ requires = ["setuptools>=77", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "sukarisebot"
-version = "0.3.0"
-description = "Asynchronous, fully typed Python SDK for SukaRise bots."
+name = "slayrisebot"
+version = "0.4.0"
+description = "Asynchronous, fully typed Python SDK for SlayRise bots."
 readme = "README.md"
 requires-python = ">=3.13"
 license = "LicenseRef-Proprietary"
-keywords = ["sukarise", "bot", "asyncio", "websocket", "sdk"]
+keywords = ["slayrise", "bot", "asyncio", "websocket", "sdk"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Framework :: AsyncIO",
@@ -27,19 +27,19 @@ dependencies = ["aiohttp>=3.13,<4"]
 test = ["pytest>=9", "mypy>=1.15", "pyright>=1.1.400", "ruff>=0.8"]
 
 [project.urls]
-Homepage = "https://github.com/fluxuscode/sukarise-bot-sdk"
-Documentation = "https://github.com/fluxuscode/sukarise-bot-sdk#documentation"
-Changelog = "https://github.com/fluxuscode/sukarise-bot-sdk/blob/main/CHANGELOG.md"
-Issues = "https://github.com/fluxuscode/sukarise-bot-sdk/issues"
+Homepage = "https://github.com/fluxuscode/slayrise-bot-sdk"
+Documentation = "https://github.com/fluxuscode/slayrise-bot-sdk#documentation"
+Changelog = "https://github.com/fluxuscode/slayrise-bot-sdk/blob/main/CHANGELOG.md"
+Issues = "https://github.com/fluxuscode/slayrise-bot-sdk/issues"
 
 [project.scripts]
-sukarisebot = "sukarisebot.cli:main"
+slayrisebot = "slayrisebot.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-sukarisebot = ["py.typed"]
+slayrisebot = ["py.typed"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

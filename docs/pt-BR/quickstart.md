@@ -6,11 +6,14 @@ Em dez minutos você vai criar um bot no painel pessoal, dar a ele direitos em u
 executar o primeiro script. Se algo der errado, veja [Erros e recusas](errors.md) e as
 [Perguntas frequentes](faq.md).
 
+> O gateway de bots do SlayRise está desativado em produção. Para testar o SDK, use o ambiente de
+> testes local. Os passos para entrar em uma sala se aplicam quando o gateway estiver ativo.
+
 ## O que você precisa
 
 | O quê | Para quê |
 |---|---|
-| Uma conta SukaRise com assinatura **PREMIUM** ativa | Bots são um recurso PREMIUM. Sem assinatura não dá para criar a chave de um bot, e uma chave existente deixa de conectar (volta a funcionar depois da renovação). |
+| Uma conta SlayRise com assinatura **PREMIUM** ativa | Bots são um recurso PREMIUM. Sem assinatura não dá para criar a chave de um bot, e uma chave existente deixa de conectar (volta a funcionar depois da renovação). |
 | Uma sala onde você possa adicionar designers e moderadores | Um bot só entra em uma sala a convite do dono. |
 | Python **3.13** ou mais novo | O SDK usa recursos de versões recentes da linguagem. |
 
@@ -25,25 +28,28 @@ source .venv/bin/activate
 # Windows (PowerShell): .venv\Scripts\Activate.ps1
 ```
 
-Instale o pacote a partir do repositório (ele é público, então não é preciso conta no GitHub):
+Instale pelo repositório privado. Sua conta do GitHub precisa ter acesso e o Git deve estar
+autenticado.
 
 ```bash
-pip install "sukarisebot @ git+https://github.com/fluxuscode/sukarise-bot-sdk.git"
+pip install --upgrade "slayrisebot @ git+https://github.com/fluxuscode/slayrise-bot-sdk.git"
 ```
 
-Para uma versão específica, acrescente `@v0.2.0` (o nome de uma tag) ao endereço, ou baixe um
-arquivo `.whl` na página de [Releases](https://github.com/fluxuscode/sukarise-bot-sdk/releases)
-e instale com `pip install nome-do-arquivo.whl`. O pacote ainda não está no PyPI.
+Para fixar uma versão publicada, acrescente a tag à URL do Git. Se houver um wheel na página de
+[Releases](https://github.com/fluxuscode/slayrise-bot-sdk/releases), instale-o com pip.
+
+Use `slayrisebot` nos imports do Python e nos comandos. Defina `SLAYRISEBOT_URL` para usar um
+gateway personalizado.
 
 A única dependência é o `aiohttp`; ela é instalada automaticamente. Para verificar:
 
 ```bash
-python -c "import sukarisebot; print(sukarisebot.__version__)"
+python -c "import slayrisebot; print(slayrisebot.__version__)"
 ```
 
 ## Passo 2. Crie um bot no painel pessoal
 
-1. Abra o painel pessoal do SukaRise e vá à seção **"Bots"**.
+1. Abra o painel pessoal do SlayRise e vá à seção **"Bots"**.
 2. Digite o nome do bot no campo **"Nome do bot"** e clique em **"Criar bot"**. O nome é o
    login do bot no jogo e é verificado como o apelido de um jogador: de 3 a 32 caracteres,
    letras latinas, dígitos e `_ . -`, e não pode estar em uso.
@@ -87,7 +93,7 @@ Você o informa em `room_id` ao iniciar.
 Crie um arquivo `greeter.py`:
 
 ```python
-from sukarisebot import Bot, Location, User
+from slayrisebot import Bot, Location, User
 
 
 class Greeter(Bot):
@@ -104,28 +110,28 @@ if __name__ == "__main__":
 Linux e macOS:
 
 ```bash
-export SUKARISEBOT_TOKEN="srbot_..."
-export SUKARISEBOT_ROOM_ID="room-..."
+export SLAYRISEBOT_TOKEN="srbot_..."
+export SLAYRISEBOT_ROOM_ID="room-..."
 python greeter.py
 ```
 
 Windows, PowerShell:
 
 ```powershell
-$env:SUKARISEBOT_TOKEN = "srbot_..."
-$env:SUKARISEBOT_ROOM_ID = "room-..."
+$env:SLAYRISEBOT_TOKEN = "srbot_..."
+$env:SLAYRISEBOT_ROOM_ID = "room-..."
 python greeter.py
 ```
 
 Windows, cmd:
 
 ```bat
-set SUKARISEBOT_TOKEN=srbot_...
-set SUKARISEBOT_ROOM_ID=room-...
+set SLAYRISEBOT_TOKEN=srbot_...
+set SLAYRISEBOT_ROOM_ID=room-...
 python greeter.py
 ```
 
-Se você precisar de um endereço de gateway diferente do padrão, defina `SUKARISEBOT_URL` (por
+Se você precisar de um endereço de gateway diferente do padrão, defina `SLAYRISEBOT_URL` (por
 exemplo, para um servidor de testes). O token, a sala e o endereço também podem ser passados
 como argumentos: `Greeter().start(token="…", room_id="…", url="…")`.
 
@@ -135,11 +141,11 @@ cumprimenta todo mundo que entra. Você pode pará-lo com `Ctrl+C`.
 Também dá para executar um bot sem um script de inicialização próprio, com um comando:
 
 ```bash
-python -m sukarisebot greeter:Greeter --room room-... --token srbot_...
+python -m slayrisebot greeter:Greeter --room room-... --token srbot_...
 ```
 
 (`greeter:Greeter` é "módulo:Classe"; o módulo é procurado no diretório atual. O comando
-`sukarisebot greeter:Greeter` faz o mesmo.)
+`slayrisebot greeter:Greeter` faz o mesmo.)
 
 ## E agora
 
@@ -158,7 +164,7 @@ As causas mais comuns:
 | `ConnectionRefused: invalid or revoked bot token` | O token está errado, foi trocado pelo botão "Novo token", ou o bot foi desligado ou excluído. Verifique o token. |
 | `ConnectionRefused: the bot needs designer rights in the room…` | Adicione o login do bot aos designers da sala (passo 3). |
 | O bot não entra na sala, e o console repete avisos com o texto `the bot's owner needs an active PREMIUM subscription` | O PREMIUM do dono acabou. A recusa é temporária: o bot continua tentando sozinho e conecta quando a assinatura for renovada. |
-| `ConnectionRefused` mencionando `HTTP 404` | Endereço de gateway errado, ou a API de bots não está ativada no servidor. O bot tenta de novo por 5 minutos seguidos e depois termina. Verifique `SUKARISEBOT_URL`. |
+| `ConnectionRefused` mencionando `HTTP 404` | Endereço de gateway errado, ou a API de bots não está ativada no servidor. O bot tenta de novo por 5 minutos seguidos e depois termina. Verifique `SLAYRISEBOT_URL`. |
 
 A tabela completa das recusas do servidor está em [Erros e recusas](errors.md). Para ver o que
 acontece por dentro, ligue o log:

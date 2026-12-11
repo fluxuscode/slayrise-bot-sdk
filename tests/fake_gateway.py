@@ -1,4 +1,4 @@
-"""A stand-in for the SukaRise bot gateway, served over real websockets in tests.
+"""A stand-in for the SlayRise bot gateway, served over real websockets in tests.
 
 It speaks the protocol of ``internal/botapi/wire.go``: a SessionMetadata first,
 then one answer per request that carries a ``rid``. Tests script its behaviour:

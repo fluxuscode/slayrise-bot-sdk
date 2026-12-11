@@ -7,7 +7,7 @@
 
 import random
 
-from sukarisebot import Bot, Context, command
+from slayrisebot import Bot, Context, command
 
 
 class Dice(Bot):

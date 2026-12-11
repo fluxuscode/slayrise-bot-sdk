@@ -6,7 +6,7 @@ import asyncio
 
 import pytest
 
-from sukarisebot import (
+from slayrisebot import (
     Bot,
     ChatEvent,
     Context,
@@ -19,10 +19,10 @@ from sukarisebot import (
     every,
     split_message,
 )
-from sukarisebot.commands import Command, Commands
-from sukarisebot.limits import Limiter
-from sukarisebot.models import RateLimit
-from sukarisebot.testing import Harness
+from slayrisebot.commands import Command, Commands
+from slayrisebot.limits import Limiter
+from slayrisebot.models import RateLimit
+from slayrisebot.testing import Harness
 
 
 def run(coro: object) -> None:
@@ -404,7 +404,7 @@ def test_a_failing_wait_check_reaches_the_code_that_waits() -> None:
 
 
 def test_a_bot_can_replace_the_phrases_it_says_by_itself() -> None:
-    from sukarisebot import Phrases
+    from slayrisebot import Phrases
 
     class English(Bot):
         phrases = Phrases(

@@ -9,7 +9,7 @@
 запускайте каждый диалог отдельной задачей (см. docs/ru/commands.md).
 """
 
-from sukarisebot import Bot, ChatEvent, Context, command
+from slayrisebot import Bot, ChatEvent, Context, command
 
 
 class Quiz(Bot):

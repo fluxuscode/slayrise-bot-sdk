@@ -14,7 +14,7 @@
 * **личные сообщения и сессия** — :class:`DirectMessage`, :class:`Conversation`,
   :class:`ConversationPage`, :class:`SessionMetadata`, :class:`RateLimit`.
 
-Единственное изменяемое состояние SDK — состав комнаты (:class:`sukarisebot.Room`).
+Единственное изменяемое состояние SDK — состав комнаты (:class:`slayrisebot.Room`).
 """
 
 from __future__ import annotations
@@ -75,7 +75,7 @@ MODERATION_ACTIONS: frozenset[str] = frozenset(("kick", "ban", "unban", "mute"))
 
 @dataclass(frozen=True, slots=True)
 class User:
-    """Пользователь SukaRise: игрок или другой бот.
+    """Пользователь SlayRise: игрок или другой бот.
 
     Приходит в обработчиках событий и в списке людей комнаты. Сравнивайте
     пользователей по ``id``: имя игрок может сменить.

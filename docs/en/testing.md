@@ -9,8 +9,8 @@ what the bot tried to do (`chats`, `whispers`, `requests`).
 ```python
 import asyncio
 
-from sukarisebot import Bot, Location, User
-from sukarisebot.testing import Harness
+from slayrisebot import Bot, Location, User
+from slayrisebot.testing import Harness
 
 
 class Greeter(Bot):
@@ -68,8 +68,8 @@ and `body` (the fields). Which requests each method sends is in [Protocol](proto
 ```python
 import asyncio
 
-from sukarisebot import Bot, Context, command
-from sukarisebot.testing import Harness
+from slayrisebot import Bot, Context, command
+from slayrisebot.testing import Harness
 
 
 class Guard(Bot):
@@ -114,8 +114,8 @@ What the "server knows" is the fields of `harness.requester`:
 ```python
 import asyncio
 
-from sukarisebot import Bot, Context, ResponseError, command
-from sukarisebot.testing import Harness
+from slayrisebot import Bot, Context, ResponseError, command
+from slayrisebot.testing import Harness
 
 
 class Tipper(Bot):
@@ -156,8 +156,8 @@ def test_a_refused_request_raises() -> None:
 ```python
 import asyncio
 
-from sukarisebot import Bot, CurrencyItem, Item, MessageEvent, User
-from sukarisebot.testing import Harness
+from slayrisebot import Bot, CurrencyItem, Item, MessageEvent, User
+from slayrisebot.testing import Harness
 
 
 class Cashier(Bot):
@@ -203,8 +203,8 @@ as a separate task, let it start waiting, feed the answer and wait for the task:
 ```python
 import asyncio
 
-from sukarisebot import Bot, ChatEvent, Context, command
-from sukarisebot.testing import Harness
+from slayrisebot import Bot, ChatEvent, Context, command
+from slayrisebot.testing import Harness
 
 
 class Asker(Bot):
@@ -239,8 +239,8 @@ Check the method directly:
 ```python
 import asyncio
 
-from sukarisebot import Bot, every
-from sukarisebot.testing import Harness
+from slayrisebot import Bot, every
+from slayrisebot.testing import Harness
 
 
 class Herald(Bot):

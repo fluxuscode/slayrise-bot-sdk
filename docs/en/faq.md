@@ -15,7 +15,7 @@ Check in this order:
    gave it. If not, turn on the log (`logging.basicConfig(level=logging.INFO)`) and look for the
    cause in the [table of refusals](errors.md#refusals-when-connecting).
 5. **An error in your code.** Exceptions do not bring the bot down; they go to `on_error` and to
-   the `sukarisebot` log: turn the log on to see them.
+   the `slayrisebot` log: turn the log on to see them.
 
 ## `bot.room` shows people in the wrong place
 
@@ -87,7 +87,7 @@ Yes: each `Bot` object has its own engine and its own connection.
 ```python
 import asyncio
 
-from sukarisebot import Bot
+from slayrisebot import Bot
 
 
 class First(Bot):
@@ -114,18 +114,18 @@ wrap each start in its own `try/except` or use `return_exceptions=True`.
 ## How do I keep a bot running on a server?
 
 Run the script as a system service, so that it starts after a reboot and restarts after a
-failure. An example for Linux (`/etc/systemd/system/sukarisebot.service`):
+failure. An example for Linux (`/etc/systemd/system/slayrisebot.service`):
 
 ```ini
 [Unit]
-Description=SukaRise bot
+Description=SlayRise bot
 After=network-online.target
 Wants=network-online.target
 
 [Service]
 WorkingDirectory=/opt/mybot
 EnvironmentFile=/etc/mybot.env
-ExecStart=/opt/mybot/.venv/bin/python -m sukarisebot mybot:MyBot
+ExecStart=/opt/mybot/.venv/bin/python -m slayrisebot mybot:MyBot
 Restart=on-failure
 RestartSec=5
 User=mybot
@@ -134,7 +134,7 @@ User=mybot
 WantedBy=multi-user.target
 ```
 
-`/etc/mybot.env` holds `SUKARISEBOT_TOKEN=…` and `SUKARISEBOT_ROOM_ID=…`; the file's permissions
+`/etc/mybot.env` holds `SLAYRISEBOT_TOKEN=…` and `SLAYRISEBOT_ROOM_ID=…`; the file's permissions
 should be for the service's user only. The SDK reconnects by itself after connection breaks, and
 `Restart=on-failure` restarts the process after an unexpected exit.
 

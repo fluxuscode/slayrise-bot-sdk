@@ -6,7 +6,7 @@ Um manipulador é um método da classe do bot no formato `async def on_...`. Tod
 definidos em `Bot` e **não fazem nada por padrão**, então você sobrescreve só os que precisa.
 
 ```python
-from sukarisebot import Bot, Location, User
+from slayrisebot import Bot, Location, User
 
 
 class Greeter(Bot):
@@ -177,7 +177,7 @@ carteira do bot (`gold_bar_10` dá 10 de ouro). O dono retira o ouro acumulado n
 Para um exemplo veja [`examples/tipping_bot.py`](../../examples/tipping_bot.py).
 
 ```python
-from sukarisebot import Bot, CurrencyItem, Item, User
+from slayrisebot import Bot, CurrencyItem, Item, User
 
 
 class Thanks(Bot):
@@ -203,7 +203,7 @@ primeiro) e responda com `await self.api.send_message(conversation_id, "…")`.
 - O bot participa apenas de conversas diretas (não de grupos).
 
 ```python
-from sukarisebot import Bot
+from slayrisebot import Bot
 
 
 class Echo(Bot):
@@ -220,10 +220,10 @@ async def on_error(self, error: Exception, event: Event | None) -> None
 ```
 
 Um manipulador, comando ou temporizador lançou uma exceção. Por padrão o erro é escrito no log
-`sukarisebot` junto com o traceback. Sobrescreva o método para, por exemplo, avisar o dono:
+`slayrisebot` junto com o traceback. Sobrescreva o método para, por exemplo, avisar o dono:
 
 ```python
-from sukarisebot import Bot, Event
+from slayrisebot import Bot, Event
 
 
 class Careful(Bot):

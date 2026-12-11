@@ -20,7 +20,7 @@ object is **read-only**: the SDK fills it itself.
 | `room.seeded` | `True` if the roster holds everyone in the room, not only those seen arriving |
 
 ```python
-from sukarisebot import Bot, Context, command
+from slayrisebot import Bot, Context, command
 
 
 class Finder(Bot):
@@ -44,7 +44,7 @@ however, reach the bot only if a handler is overridden for them (see
 everyone stands and sits, override `on_user_move`. The handler's body may be empty:
 
 ```python
-from sukarisebot import Bot, Location, User
+from slayrisebot import Bot, Location, User
 
 
 class Tracker(Bot):
@@ -69,7 +69,7 @@ either, until you override their handlers yourself.
 
 The mode is for bots that only listen: they create no extra traffic. For an example see
 [`examples/clean_room.py`](../../examples/clean_room.py). From the command line:
-`python -m sukarisebot module:Class --clean-room`.
+`python -m slayrisebot module:Class --clean-room`.
 
 ## `JsonStore`: data between runs
 
@@ -79,7 +79,7 @@ a restart there is `JsonStore`: a small "key → JSON value" store in one file.
 ```python
 from pathlib import Path
 
-from sukarisebot import Bot, Context, JsonStore, JsonValue, Location, User, command
+from slayrisebot import Bot, Context, JsonStore, JsonValue, Location, User, command
 
 
 def add_visit(old: JsonValue, username: str) -> JsonValue:
@@ -135,7 +135,7 @@ For requests to other services (exchange rates, a translator, your database) the
 every request has a 10-second timeout.
 
 ```python
-from sukarisebot import Bot, Context, command
+from slayrisebot import Bot, Context, command
 
 
 class Rates(Bot):
@@ -155,7 +155,7 @@ Use it instead of creating a client in every handler.
 `InvalidArgument` instead of a server refusal. You can call the same check yourself:
 
 ```python
-from sukarisebot import Item, outfit_problems
+from slayrisebot import Item, outfit_problems
 
 items = [Item(type="clothing", amount=1, id="shirt-n_plaid_blackwhite")]
 for problem in outfit_problems(items):
@@ -190,16 +190,16 @@ can find out its own current outfit with `await bot.my_outfit()`.
 You can start a bot without a launch script of your own, like the official `highrise` command:
 
 ```bash
-python -m sukarisebot examples.dice:Dice --room room-... --token srbot_...
-sukarisebot examples.dice:Dice --clean-room
+python -m slayrisebot examples.dice:Dice --room room-... --token srbot_...
+slayrisebot examples.dice:Dice --clean-room
 ```
 
 | Parameter | Description |
 |---|---|
 | `module:Class` | the bot as "module name, colon, class name"; the module is searched for in the current directory and by an ordinary `import` |
-| `--room ID` | the room's identifier (or the `SUKARISEBOT_ROOM_ID` variable) |
-| `--token TOKEN` | the bot's token (or the `SUKARISEBOT_TOKEN` variable) |
-| `--url URL` | the gateway address (or the `SUKARISEBOT_URL` variable) |
+| `--room ID` | the room's identifier (or the `SLAYRISEBOT_ROOM_ID` variable) |
+| `--token TOKEN` | the bot's token (or the `SLAYRISEBOT_TOKEN` variable) |
+| `--url URL` | the gateway address (or the `SLAYRISEBOT_URL` variable) |
 | `--clean-room` | "clean room" mode |
 | `--log-level LEVEL` | `DEBUG`, `INFO` (the default), `WARNING` or `ERROR`; any other value is a usage error |
 

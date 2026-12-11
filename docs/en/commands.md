@@ -11,7 +11,7 @@ answer). All three are declared right in the bot's class and need no registratio
 ```python
 import random
 
-from sukarisebot import Bot, Context, command
+from slayrisebot import Bot, Context, command
 
 
 class Dice(Bot):
@@ -75,7 +75,7 @@ For the message `!say hello all`: `ctx.args == ("hello", "all")`, `ctx.arg(0) ==
 `ctx.rest() == "hello all"`.
 
 ```python
-from sukarisebot import Bot, Context, command
+from slayrisebot import Bot, Context, command
 
 
 class Echo(Bot):
@@ -107,7 +107,7 @@ are listed in the alphabetical order of the **method names**, and `!help` comes 
 it with your own, declare a command `help`:
 
 ```python
-from sukarisebot import Bot, Context, command
+from slayrisebot import Bot, Context, command
 
 
 class Polite(Bot):
@@ -123,7 +123,7 @@ the answer to `!help`. By default they are in Russian. You can replace them by s
 `phrases` attribute in the bot's class:
 
 ```python
-from sukarisebot import Bot, Phrases
+from slayrisebot import Bot, Phrases
 
 
 class English(Bot):
@@ -147,7 +147,7 @@ The template is formatted with `str.format`: use only the listed fields. An unkn
 ## Timers: `@every`
 
 ```python
-from sukarisebot import Bot, every
+from slayrisebot import Bot, every
 
 
 class Herald(Bot):
@@ -175,7 +175,7 @@ class Herald(Bot):
 passes the `check`. Ideal for "asked a question, waiting for the answer":
 
 ```python
-from sukarisebot import Bot, ChatEvent, Context, command
+from slayrisebot import Bot, ChatEvent, Context, command
 
 
 class Riddle(Bot):
@@ -232,7 +232,7 @@ is not blocked. Do not forget to keep a reference to the task and to pass its er
 import asyncio
 from collections.abc import Awaitable
 
-from sukarisebot import Bot, ChatEvent, Context, command
+from slayrisebot import Bot, ChatEvent, Context, command
 
 
 class Quiz(Bot):
@@ -280,7 +280,7 @@ Both live while the process runs and are **not saved to disk**. For data that mu
 restart use [`JsonStore`](tools.md#jsonstore-data-between-runs).
 
 ```python
-from sukarisebot import Bot, Context, command
+from slayrisebot import Bot, Context, command
 
 
 class Counter(Bot):

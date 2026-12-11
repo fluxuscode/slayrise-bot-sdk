@@ -11,7 +11,7 @@
 ```python
 import random
 
-from sukarisebot import Bot, Context, command
+from slayrisebot import Bot, Context, command
 
 
 class Dice(Bot):
@@ -74,7 +74,7 @@ class Dice(Bot):
 `ctx.arg(0) == "hello"`, `ctx.rest() == "hello all"`.
 
 ```python
-from sukarisebot import Bot, Context, command
+from slayrisebot import Bot, Context, command
 
 
 class Echo(Bot):
@@ -105,7 +105,7 @@ class Echo(Bot):
 своей, объявите команду `help`:
 
 ```python
-from sukarisebot import Bot, Context, command
+from slayrisebot import Bot, Context, command
 
 
 class Polite(Bot):
@@ -121,7 +121,7 @@ class Polite(Bot):
 атрибут `phrases`:
 
 ```python
-from sukarisebot import Bot, Phrases
+from slayrisebot import Bot, Phrases
 
 
 class English(Bot):
@@ -145,7 +145,7 @@ class English(Bot):
 ## Таймеры: `@every`
 
 ```python
-from sukarisebot import Bot, every
+from slayrisebot import Bot, every
 
 
 class Herald(Bot):
@@ -174,7 +174,7 @@ class Herald(Bot):
 которое проходит проверку `check`. Идеально для «задал вопрос — жду ответ»:
 
 ```python
-from sukarisebot import Bot, ChatEvent, Context, command
+from slayrisebot import Bot, ChatEvent, Context, command
 
 
 class Riddle(Bot):
@@ -229,7 +229,7 @@ class Riddle(Bot):
 import asyncio
 from collections.abc import Awaitable
 
-from sukarisebot import Bot, ChatEvent, Context, command
+from slayrisebot import Bot, ChatEvent, Context, command
 
 
 class Quiz(Bot):
@@ -277,7 +277,7 @@ class Quiz(Bot):
 должны пережить перезапуск, используйте [`JsonStore`](tools.md#jsonstore-данные-между-запусками).
 
 ```python
-from sukarisebot import Bot, Context, command
+from slayrisebot import Bot, Context, command
 
 
 class Counter(Bot):

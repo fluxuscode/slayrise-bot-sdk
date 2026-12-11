@@ -52,5 +52,5 @@ jobs:
           python -m venv /tmp/clean
           /tmp/clean/bin/pip install dist/*.whl
           cd /tmp
-          /tmp/clean/bin/python -c "import sukarisebot, pathlib; print(sukarisebot.__version__); assert (pathlib.Path(sukarisebot.__file__).parent / 'py.typed').exists()"
-          /tmp/clean/bin/sukarisebot --help
+          /tmp/clean/bin/python -c "import pathlib, slayrisebot; print(slayrisebot.__version__); assert (pathlib.Path(slayrisebot.__file__).parent / 'py.typed').exists()"
+          /tmp/clean/bin/slayrisebot --help

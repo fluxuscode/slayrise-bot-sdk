@@ -6,7 +6,7 @@
 `Bot` и **по умолчанию ничего не делают**, поэтому вы переопределяете только нужные.
 
 ```python
-from sukarisebot import Bot, Location, User
+from slayrisebot import Bot, Location, User
 
 
 class Greeter(Bot):
@@ -174,7 +174,7 @@ async def on_tip(self, sender: User, receiver: User, item: Item | CurrencyItem) 
 накопленное золото в личном кабинете. Пример — [`examples/tipping_bot.py`](../../examples/tipping_bot.py).
 
 ```python
-from sukarisebot import Bot, CurrencyItem, Item, User
+from slayrisebot import Bot, CurrencyItem, Item, User
 
 
 class Thanks(Bot):
@@ -200,7 +200,7 @@ async def on_message(self, user_id: str, conversation_id: str, is_new_conversati
 - Бот участвует только в личных диалогах (не в группах).
 
 ```python
-from sukarisebot import Bot
+from slayrisebot import Bot
 
 
 class Echo(Bot):
@@ -217,11 +217,11 @@ async def on_error(self, error: Exception, event: Event | None) -> None
 ```
 
 Обработчик, команда или таймер выбросили исключение. По умолчанию ошибка пишется в
-журнал `sukarisebot` вместе с трассировкой. Переопределите метод, чтобы, например,
+журнал `slayrisebot` вместе с трассировкой. Переопределите метод, чтобы, например,
 сообщить владельцу:
 
 ```python
-from sukarisebot import Bot, Event
+from slayrisebot import Bot, Event
 
 
 class Careful(Bot):

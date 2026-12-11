@@ -54,7 +54,7 @@ pessoas, que o cliente não envia lá (veja
 | [`teleport_user(user_id, position)`](#teleport_user) | mover uma pessoa | `teleport` | 2D, 3D |
 | [`list_room_users()`](#list_room_users) | quem está na sala e onde | `info` | 2D, 3D |
 | [`privileges(user_id)`](#privileges) | os direitos de uma pessoa na sala | `info` | 2D, 3D |
-| [`set_privileges(user_id, moderator, designer)`](#set_privileges) | conceder/retirar direitos | `moderate` | sempre recusado no SukaRise |
+| [`set_privileges(user_id, moderator, designer)`](#set_privileges) | conceder/retirar direitos | `moderate` | sempre recusado no SlayRise |
 | [`moderate(user_id, action, seconds)`](#moderate) | kick/ban/unban/mute | `moderate` | 2D, 3D |
 | [`kick(user_id)`](#kick) | expulsar | `moderate` | 2D, 3D |
 | [`ban(user_id, seconds)`](#ban) | banir | `moderate` | 2D, 3D |
@@ -182,7 +182,7 @@ Mandar o bot andando até um ponto no chão. As coordenadas são números finito
 **±1000**; a direção `facing` é `FrontRight`, `FrontLeft`, `BackRight` ou `BackLeft`.
 
 ```python
-from sukarisebot import Position
+from slayrisebot import Position
 
 await self.api.move_to(Position(5.5, 0.0, 5.5, facing="FrontLeft"))
 ```
@@ -205,7 +205,7 @@ sentado, `location` é uma `AnchorPosition`. O identificador do móvel tem no m�
 número do assento é um inteiro de 0 a 255.
 
 ```python
-from sukarisebot import AnchorPosition, Bot, Location, User
+from slayrisebot import AnchorPosition, Bot, Location, User
 
 
 class Follower(Bot):
@@ -269,7 +269,7 @@ async def set_privileges(
 
 Conceder ou retirar direitos de moderador e de designer (`None`: não alterar).
 
-> **No servidor do SukaRise os bots não podem mudar direitos**: só o dono da sala e a equipe
+> **No servidor do SlayRise os bots não podem mudar direitos**: só o dono da sala e a equipe
 > podem. A chamada sempre termina em um `ResponseError`. O método foi mantido por compatibilidade
 > com o código escrito para o SDK oficial do Highrise.
 
@@ -331,7 +331,7 @@ Silenciar por um prazo: a pessoa não consegue escrever no chat. O mesmo que
 `moderate(user_id, "mute", seconds=seconds)`.
 
 ```python
-from sukarisebot import Bot, ResponseError, User
+from slayrisebot import Bot, ResponseError, User
 
 
 class Guard(Bot):
@@ -488,7 +488,7 @@ roupa atual do dono*.
 o dono não tem PREMIUM, ou a roupa tem um item que não está no catálogo.
 
 ```python
-from sukarisebot import Bot, Context, command
+from slayrisebot import Bot, Context, command
 
 
 class Mirror(Bot):

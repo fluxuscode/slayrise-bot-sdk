@@ -5,7 +5,7 @@
 ``await bot.refresh_room()``.
 """
 
-from sukarisebot import Bot, Context, Location, SessionMetadata, User, command
+from slayrisebot import Bot, Context, Location, SessionMetadata, User, command
 
 
 class Doorman(Bot):

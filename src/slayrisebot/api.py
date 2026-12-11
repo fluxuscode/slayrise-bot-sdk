@@ -144,7 +144,7 @@ class BotAPI:
 
         :param requester: то, что отправляет запрос и возвращает ответ: в работе
             это соединение с сервером, в тестах — запись запросов
-            (:class:`sukarisebot.RecordingRequester`).
+            (:class:`slayrisebot.RecordingRequester`).
         """
         self._requester = requester
 
@@ -389,7 +389,7 @@ class BotAPI:
         """Выдать или отобрать права модератора и дизайнера.
 
         .. note::
-           Сервер SukaRise не позволяет ботам менять права в комнате: это могут
+           Сервер SlayRise не позволяет ботам менять права в комнате: это могут
            только владелец и персонал. Вызов всегда заканчивается
            :class:`ResponseError`. Метод оставлен для совместимости с кодом,
            написанным под официальный SDK Highrise.
@@ -400,7 +400,7 @@ class BotAPI:
         :param moderator: ``True`` — выдать, ``False`` — отобрать, ``None`` — не менять.
         :param designer: то же для права дизайнера.
         :raises InvalidArgument: пустой идентификатор.
-        :raises ResponseError: всегда на сервере SukaRise.
+        :raises ResponseError: всегда на сервере SlayRise.
         :raises NotConnected: нет соединения.
         :raises RequestTimeout: сервер не ответил.
         """

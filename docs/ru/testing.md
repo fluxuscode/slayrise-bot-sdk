@@ -9,8 +9,8 @@
 ```python
 import asyncio
 
-from sukarisebot import Bot, Location, User
-from sukarisebot.testing import Harness
+from slayrisebot import Bot, Location, User
+from slayrisebot.testing import Harness
 
 
 class Greeter(Bot):
@@ -69,8 +69,8 @@ def test_greeting() -> None:
 ```python
 import asyncio
 
-from sukarisebot import Bot, Context, command
-from sukarisebot.testing import Harness
+from slayrisebot import Bot, Context, command
+from slayrisebot.testing import Harness
 
 
 class Guard(Bot):
@@ -115,8 +115,8 @@ def test_kick_asks_the_server_to_kick() -> None:
 ```python
 import asyncio
 
-from sukarisebot import Bot, Context, ResponseError, command
-from sukarisebot.testing import Harness
+from slayrisebot import Bot, Context, ResponseError, command
+from slayrisebot.testing import Harness
 
 
 class Tipper(Bot):
@@ -157,8 +157,8 @@ def test_a_refused_request_raises() -> None:
 ```python
 import asyncio
 
-from sukarisebot import Bot, CurrencyItem, Item, MessageEvent, User
-from sukarisebot.testing import Harness
+from slayrisebot import Bot, CurrencyItem, Item, MessageEvent, User
+from slayrisebot.testing import Harness
 
 
 class Cashier(Bot):
@@ -204,8 +204,8 @@ def test_tips_and_direct_messages() -> None:
 ```python
 import asyncio
 
-from sukarisebot import Bot, ChatEvent, Context, command
-from sukarisebot.testing import Harness
+from slayrisebot import Bot, ChatEvent, Context, command
+from slayrisebot.testing import Harness
 
 
 class Asker(Bot):
@@ -240,8 +240,8 @@ Harness **не запускает** таймеры `@every`: ждать их в 
 ```python
 import asyncio
 
-from sukarisebot import Bot, every
-from sukarisebot.testing import Harness
+from slayrisebot import Bot, every
+from slayrisebot.testing import Harness
 
 
 class Herald(Bot):

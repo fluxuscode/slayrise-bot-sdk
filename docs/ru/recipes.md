@@ -3,7 +3,7 @@
 # Рецепты
 
 Готовые решения типичных задач. Каждый рецепт — законченный бот; его можно сохранить в
-файл и запустить (`python -m sukarisebot module:Class`). Ещё примеры лежат в каталоге
+файл и запустить (`python -m slayrisebot module:Class`). Ещё примеры лежат в каталоге
 [`examples/`](../../examples/).
 
 ## Приветствие с запоминанием
@@ -14,7 +14,7 @@
 ```python
 from pathlib import Path
 
-from sukarisebot import Bot, JsonStore, JsonValue, Location, User
+from slayrisebot import Bot, JsonStore, JsonValue, Location, User
 
 
 def count_visit(old: JsonValue) -> JsonValue:
@@ -41,7 +41,7 @@ class Host(Bot):
 Золото боту приходит на кошелёк, владелец забирает его в личном кабинете.
 
 ```python
-from sukarisebot import Bot, CurrencyItem, Item, User
+from slayrisebot import Bot, CurrencyItem, Item, User
 
 
 class Thanks(Bot):
@@ -60,7 +60,7 @@ class Thanks(Bot):
 Человек пишет боту в личные сообщения; бот отвечает на последнее сообщение.
 
 ```python
-from sukarisebot import Bot
+from slayrisebot import Bot
 
 
 class Receptionist(Bot):
@@ -87,7 +87,7 @@ class Receptionist(Bot):
 import time
 from collections import defaultdict, deque
 
-from sukarisebot import Bot, ResponseError, User
+from slayrisebot import Bot, ResponseError, User
 
 LIMIT = 5  # messages
 WINDOW = 10.0  # seconds
@@ -121,7 +121,7 @@ class AntiSpam(Bot):
 пока у владельца бота активный PREMIUM.
 
 ```python
-from sukarisebot import Bot, Context, InvalidArgument, ResponseError, command
+from slayrisebot import Bot, Context, InvalidArgument, ResponseError, command
 
 
 class Mirror(Bot):
@@ -144,7 +144,7 @@ class Mirror(Bot):
 свободно). Показывает работу с `Location`.
 
 ```python
-from sukarisebot import AnchorPosition, Bot, Location, ResponseError, User
+from slayrisebot import AnchorPosition, Bot, Location, ResponseError, User
 
 
 class Companion(Bot):
@@ -161,7 +161,7 @@ class Companion(Bot):
 ## Объявление по расписанию
 
 ```python
-from sukarisebot import Bot, every
+from slayrisebot import Bot, every
 
 
 class Herald(Bot):
@@ -175,7 +175,7 @@ class Herald(Bot):
 Один бот сообщает другому через скрытый канал (игроки не видят):
 
 ```python
-from sukarisebot import Bot, Context, command
+from slayrisebot import Bot, Context, command
 
 
 class Boss(Bot):
@@ -197,7 +197,7 @@ class Worker(Bot):
 ## Запрос к внешнему сервису
 
 ```python
-from sukarisebot import Bot, Context, command
+from slayrisebot import Bot, Context, command
 
 
 class Fact(Bot):

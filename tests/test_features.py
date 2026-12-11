@@ -9,9 +9,9 @@ from pathlib import Path
 
 import pytest
 
-from sukarisebot import Bot, InvalidArgument, Item, JsonStore, category_of, load_bot, outfit_problems
-from sukarisebot.cli import main
-from sukarisebot.testing import Harness
+from slayrisebot import Bot, InvalidArgument, Item, JsonStore, category_of, load_bot, outfit_problems
+from slayrisebot.cli import main
+from slayrisebot.testing import Harness
 
 
 def run(coro: object) -> None:
@@ -169,7 +169,7 @@ def test_the_command_line_names_bots_precisely(tmp_path: Path, monkeypatch: pyte
     assert isinstance(bot, Bot)
     with pytest.raises(InvalidArgument):
         load_bot("dice")
-    with pytest.raises(InvalidArgument, match=r"не является подклассом sukarisebot\.Bot"):
+    with pytest.raises(InvalidArgument, match=r"не является подклассом slayrisebot\.Bot"):
         load_bot("json:dumps")
     assert main(["no-colon-here"]) == 2
     assert main(["definitely_missing_module:Bot"]) == 2
@@ -177,9 +177,9 @@ def test_the_command_line_names_bots_precisely(tmp_path: Path, monkeypatch: pyte
 
 
 def test_the_store_helper_is_exported_with_its_type_alias() -> None:
-    import sukarisebot
+    import slayrisebot
 
-    assert "JsonStore" in sukarisebot.__all__ and "load_bot" in sukarisebot.__all__
+    assert "JsonStore" in slayrisebot.__all__ and "load_bot" in slayrisebot.__all__
 
 
 def test_a_write_that_fails_leaves_the_store_as_it_was(tmp_path: Path) -> None:

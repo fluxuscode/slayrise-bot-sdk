@@ -10,8 +10,8 @@ from types import ModuleType
 
 import pytest
 
-from sukarisebot import Bot, Position
-from sukarisebot.testing import Harness
+from slayrisebot import Bot, Position
+from slayrisebot.testing import Harness
 
 EXAMPLES = Path(__file__).resolve().parent.parent / "examples"
 
@@ -74,7 +74,7 @@ def test_quiz_accepts_the_right_whisper_only() -> None:
 
 
 def test_tipping_bot_counts_tips_to_itself_and_answers_its_owner_in_a_private_message(tmp_path: Path) -> None:
-    from sukarisebot import CurrencyItem, MessageEvent, User
+    from slayrisebot import CurrencyItem, MessageEvent, User
 
     tipping = load("tipping_bot")
     owner_message = {

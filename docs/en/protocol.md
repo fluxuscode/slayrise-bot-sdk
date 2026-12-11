@@ -13,8 +13,8 @@ protocol work with the same format; only the address differs.
 ## Connecting
 
 The bot opens a **websocket** at the gateway's address (by default
-`wss://production-portal-refb.sukarise.ru/web/botapi`, overridden by the `url` argument or the
-`SUKARISEBOT_URL` variable). The method is `GET` with an upgrade to websocket.
+`wss://production-portal-refb.slayrise.io/web/botapi`, overridden by the `url` argument or the
+`SLAYRISEBOT_URL` variable). The method is `GET` with an upgrade to websocket.
 
 | What | Where | Value |
 |---|---|---|
@@ -98,7 +98,7 @@ The table corresponds to the methods of [`BotAPI`](api.md). "Limit" is the rate 
 | `teleport_user` | `TeleportRequest` | `teleport` | `user_id`, `destination` | `TeleportResponse` |
 | `list_room_users` | `GetRoomUsersRequest` | `info` | — | `GetRoomUsersResponse` (`content`: pairs of "user, position") |
 | `privileges` | `GetRoomPrivilegeRequest` | `info` | `user_id` | `GetRoomPrivilegeResponse` (`content`: `moderator`, `designer`) |
-| `set_privileges` | `ChangeRoomPrivilegeRequest` | `moderate` | `user_id`, `permissions` (`moderator`, `designer`) | `ChangeRoomPrivilegeResponse` (always a refusal on SukaRise) |
+| `set_privileges` | `ChangeRoomPrivilegeRequest` | `moderate` | `user_id`, `permissions` (`moderator`, `designer`) | `ChangeRoomPrivilegeResponse` (always a refusal on SlayRise) |
 | `moderate`, `kick`, `ban`, `unban`, `mute` | `ModerateRoomRequest` | `moderate` | `user_id`, `moderation_action`, `action_length` | `ModerateRoomResponse` |
 | `tip` | `TipUserRequest` | `tip` | `user_id`, `gold_bar` | `TipUserResponse` (`result`: `success` or `insufficient_funds`) |
 | `buy_item` | `BuyItemRequest` | `shop` | `item_id` | `BuyItemResponse` (`result`) |

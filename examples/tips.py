@@ -4,7 +4,7 @@
 пример ниже благодарит за все. Как отобрать чаевые именно боту — в tipping_bot.py.
 """
 
-from sukarisebot import Bot, CurrencyItem, Item, User
+from slayrisebot import Bot, CurrencyItem, Item, User
 
 
 class ThankYou(Bot):

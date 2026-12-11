@@ -12,7 +12,7 @@ from aiohttp import web
 from aiohttp.test_utils import TestServer
 from fake_gateway import FakeGateway
 
-from sukarisebot import (
+from slayrisebot import (
     Bot,
     ChatEvent,
     ConnectionRefused,
@@ -24,8 +24,8 @@ from sukarisebot import (
     User,
     command,
 )
-from sukarisebot.engine import Engine
-from sukarisebot.models import Location
+from slayrisebot.engine import Engine
+from slayrisebot.models import Location
 
 TOKEN = "srbot_" + "a" * 64
 ALICE = {"id": "u1", "username": "alice"}
@@ -81,6 +81,46 @@ def test_the_handshake_sends_credentials_and_only_the_subscribed_events() -> Non
             assert handshake.query == "events=chat,emote"
             await engine.stop()
             await asyncio.wait_for(task, 5)
+
+    asyncio.run(scenario())
+
+
+def test_slayrise_env_selects_the_canonical_or_configured_gateway(monkeypatch: pytest.MonkeyPatch) -> None:
+    seen: list[tuple[str, dict[str, str]]] = []
+
+    async def record_gateway(engine: Engine) -> None:
+        seen.append((engine._url, engine._headers.copy()))
+
+    monkeypatch.setattr(Engine, "run", record_gateway)
+    monkeypatch.delenv("SLAYRISEBOT_URL", raising=False)
+    monkeypatch.setenv("SLAYRISEBOT_TOKEN", TOKEN)
+    monkeypatch.setenv("SLAYRISEBOT_ROOM_ID", "default-room")
+    asyncio.run(Bot().run(clean_room=True))
+    assert seen == [
+        ("wss://production-portal-refb.slayrise.io/web/botapi?events=chat", {"api-token": TOKEN, "room-id": "default-room"}),
+    ]
+
+    monkeypatch.setenv("SLAYRISEBOT_URL", "ws://localhost:9000/web/botapi")
+    monkeypatch.setenv("SLAYRISEBOT_TOKEN", TOKEN + "new")
+    monkeypatch.setenv("SLAYRISEBOT_ROOM_ID", "current-room")
+    asyncio.run(Bot().run(clean_room=True))
+    assert seen[-1] == ("ws://localhost:9000/web/botapi?events=chat", {"api-token": TOKEN + "new", "room-id": "current-room"})
+
+
+def test_websocket_redirect_never_sends_the_token_to_the_destination() -> None:
+    async def scenario() -> None:
+        target = FakeGateway()
+        async with TestServer(target.app()) as destination:
+            app = web.Application()
+
+            async def redirect(_request: web.Request) -> web.Response:
+                return web.Response(status=302, headers={"Location": str(destination.make_url("/web/botapi"))})
+
+            app.router.add_get("/web/botapi", redirect)
+            async with TestServer(app) as initial:
+                with pytest.raises(ConnectionRefused, match="перенаправляет"):
+                    await Bot().run(token=TOKEN, room_id="room-9", url=str(initial.make_url("/web/botapi")))
+            assert target.handshakes == []
 
     asyncio.run(scenario())
 

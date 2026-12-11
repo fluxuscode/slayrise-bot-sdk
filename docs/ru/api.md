@@ -53,7 +53,7 @@ users = await self.api.list_room_users()
 | [`teleport_user(user_id, position)`](#teleport_user) | переместить человека | `teleport` | 2D, 3D |
 | [`list_room_users()`](#list_room_users) | кто в комнате и где | `info` | 2D, 3D |
 | [`privileges(user_id)`](#privileges) | права человека в комнате | `info` | 2D, 3D |
-| [`set_privileges(user_id, moderator, designer)`](#set_privileges) | выдать/отобрать права | `moderate` | всегда отказ на SukaRise |
+| [`set_privileges(user_id, moderator, designer)`](#set_privileges) | выдать/отобрать права | `moderate` | всегда отказ на SlayRise |
 | [`moderate(user_id, action, seconds)`](#moderate) | kick/ban/unban/mute | `moderate` | 2D, 3D |
 | [`kick(user_id)`](#kick) | выгнать | `moderate` | 2D, 3D |
 | [`ban(user_id, seconds)`](#ban) | заблокировать | `moderate` | 2D, 3D |
@@ -180,7 +180,7 @@ async def move_to(self, position: Position) -> None
 направление `facing` — `FrontRight`, `FrontLeft`, `BackRight` или `BackLeft`.
 
 ```python
-from sukarisebot import Position
+from slayrisebot import Position
 
 await self.api.move_to(Position(5.5, 0.0, 5.5, facing="FrontLeft"))
 ```
@@ -202,7 +202,7 @@ async def sit_on(self, anchor: AnchorPosition) -> None
 места — целое от 0 до 255.
 
 ```python
-from sukarisebot import AnchorPosition, Bot, Location, User
+from slayrisebot import AnchorPosition, Bot, Location, User
 
 
 class Follower(Bot):
@@ -265,7 +265,7 @@ async def set_privileges(
 
 Выдать или отобрать права модератора и дизайнера (`None` — не менять).
 
-> **На сервере SukaRise ботам менять права нельзя**: это могут только владелец комнаты и
+> **На сервере SlayRise ботам менять права нельзя**: это могут только владелец комнаты и
 > персонал. Вызов всегда заканчивается `ResponseError`. Метод оставлен для совместимости
 > с кодом, написанным под официальный SDK Highrise.
 
@@ -327,7 +327,7 @@ async def mute(self, user_id: str, seconds: int) -> None
 `moderate(user_id, "mute", seconds=seconds)`.
 
 ```python
-from sukarisebot import Bot, ResponseError, User
+from slayrisebot import Bot, ResponseError, User
 
 
 class Guard(Bot):
@@ -483,7 +483,7 @@ async def wear(self, items: Sequence[Item]) -> None
 нет PREMIUM у владельца или в наряде есть вещь, которой нет в каталоге.
 
 ```python
-from sukarisebot import Bot, Context, command
+from slayrisebot import Bot, Context, command
 
 
 class Mirror(Bot):

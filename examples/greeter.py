@@ -2,10 +2,10 @@
 
 Запуск (токен и ID комнаты можно взять из переменных окружения):
 
-    SUKARISEBOT_TOKEN=srbot_... SUKARISEBOT_ROOM_ID=room-... python examples/greeter.py
+    SLAYRISEBOT_TOKEN=srbot_... SLAYRISEBOT_ROOM_ID=room-... python examples/greeter.py
 """
 
-from sukarisebot import Bot, Location, User
+from slayrisebot import Bot, Location, User
 
 
 class Greeter(Bot):
