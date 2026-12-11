@@ -37,6 +37,8 @@ slayrisebot = "slayrisebot.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+include = ["slayrisebot", "slayrisebot.*"]
+namespaces = false
 
 [tool.setuptools.package-data]
 slayrisebot = ["py.typed"]
