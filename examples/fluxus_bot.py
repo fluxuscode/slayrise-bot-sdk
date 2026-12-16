@@ -601,7 +601,8 @@ class FluxusBot(Bot):
         self.can_emote = True
         self.can_react = True
         self.can_sit = True
-        self.verify_moves = True  # проверять, что бот и вправду пошёл (в тестах отключается)
+        self.verify_moves = False  # явная проверка движения в сложных 3D-комнатах по желанию
+        self._own_goal: Location | None = None
         self._dancing = False
         self._last_chat = time.monotonic()
         self._last_ambient = time.monotonic()
@@ -815,11 +816,8 @@ class FluxusBot(Bot):
             session.connection_id,
             len(self.profiles),
         )
-        # Машем рукой (в 2D и в 3D это приветствие) и пробуем сесть на несуществующее
-        # место: сервер ответит, что такого места нет; отказ со словом «3D» означает,
-        # что сервер старый и посадку в 3D не умеет.
+        self._own_goal = None
         await self.attempt(self.api.emote(WAVE))
-        await self.attempt(self.api.sit_on(AnchorPosition("fluxus-probe", 0)))
         if not self._announced:
             self._announced = True
             await self.say(f"{BOT_NAME} на связи! Что я умею - !help. Играем, танцуем, общаемся.")
@@ -881,8 +879,18 @@ class FluxusBot(Bot):
             await self.say(self.rng.choice(MENTION_REPLIES).format(name=f"@{user.username}"))
 
     async def on_emote(self, user: User, emote_id: str, receiver: User | None) -> None:
-        """Эмоция, направленная на бота: отвечаем реакцией и иногда словом."""
-        if receiver is None or receiver.id != self.me_id or user.id == self.me_id:
+        """Ответ на обращение, приветствие или танец во время вечеринки."""
+        if user.id == self.me_id:
+            return
+        if receiver is None:
+            party = self._party is not None and not self._party.done()
+            if emote_id != WAVE and not (party and emote_id.startswith("dance-")):
+                return
+            if not self.cooled(f"emote:{user.id}", 15.0) or not self.cooled("ambient-emote", 5.0):
+                return
+            await self.react_to("wave" if emote_id == WAVE else "clap", user.id)
+            return
+        if receiver.id != self.me_id:
             return
         if not self.cooled(f"emote:{user.id}", 15.0):
             return
@@ -1033,19 +1041,19 @@ class FluxusBot(Bot):
 
     # ---- движение ------------------------------------------------------------------------
 
+    async def on_user_move(self, user: User, position: Location) -> None:
+        """Подписка на движения обновляет bot.room до вызова обработчика."""
+        if user.id == self.me_id:
+            self._own_goal = position
+
     async def where(self, user_id: str) -> Location | None:
-        for entry in await self.api.list_room_users():
-            if entry.user.id == user_id:
-                return entry.location
-        return None
+        if user_id == self.me_id and self._own_goal is not None:
+            return self._own_goal
+        entry = self.room.get(user_id)
+        return entry.location if entry else None
 
     async def walk_near(self, spot: Position) -> bool:
-        """Подойти к человеку. True - бот и вправду пошёл (или уже рядом).
-
-        Сервер 3D-мира ничего не отвечает на недостижимую точку (за мебелью, вне пола):
-        бот просто остаётся стоять. Поэтому после каждой попытки смотрим, сдвинулся ли
-        он, и если нет - пробуем следующую точку рядом с человеком.
-        """
+        """По умолчанию используем последнюю цель. Подтверждение в 3D требует снимка комнаты."""
         start = await self.where(self.me_id)
         if isinstance(start, Position) and math.hypot(start.x - spot.x, start.z - spot.z) <= CLOSE_ENOUGH:
             return True  # уже рядом
@@ -1057,8 +1065,11 @@ class FluxusBot(Bot):
             if not await self.attempt(self.api.move_to(goal)):
                 continue
             if not self.verify_moves:
+                self._own_goal = goal
                 return True
             await asyncio.sleep(MOVE_CHECK)
+            await self.refresh_room()
+            self._own_goal = None
             after = await self.where(self.me_id)
             if isinstance(after, Position) and isinstance(before, Position):
                 moved = math.hypot(after.x - before.x, after.z - before.z)
@@ -1070,7 +1081,9 @@ class FluxusBot(Bot):
         if not self.can_sit:
             return False
         for step in (1, -1, 2, -2):
-            if await self.attempt(self.api.sit_on(AnchorPosition(seat.entity_id, seat.anchor_ix + step))):
+            target = AnchorPosition(seat.entity_id, seat.anchor_ix + step)
+            if await self.attempt(self.api.sit_on(target)):
+                self._own_goal = target
                 return True
         return False
 
@@ -1089,6 +1102,7 @@ class FluxusBot(Bot):
             for step in dance_path(style, center):
                 if not await self.attempt(self.api.move_to(step)):
                     return
+                self._own_goal = step
                 await asyncio.sleep(STEP_PAUSE)
         finally:
             self._dancing = False

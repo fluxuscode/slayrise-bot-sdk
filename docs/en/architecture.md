@@ -131,7 +131,7 @@ joins. The rules:
 - always give `wait_for` a `timeout`.
 
 **3. The queue is bounded.** It holds 1024 events. If handlers cannot keep up and the queue
-fills, **the oldest event is dropped** (the `engine.dropped_events` counter grows and a warning
+fills, **movement is dropped first, followed by ordinary events, then chat, tips and membership events** (the `engine.dropped_events` counter grows and a warning
 goes to the log). This is deliberate: the server disconnects a bot that falls too far behind,
 and staying connected matters more than delivering a stale event.
 
@@ -170,9 +170,9 @@ cannot work without:
 | `on_message` | `message` |
 
 The subscriptions go in the address parameter `?events=chat,user_joined,user_left`. The
-consequence: if you have not overridden, say, `on_user_move`, people's movements never reach the
+consequence: if you have neither zones nor an override of `on_user_move`, people's movements never reach the
 bot at all, neither over the network nor into the queue. This saves traffic, but it also affects
-`bot.room`: **the roster always sees people joining and leaving, but their movements only with
+`bot.room`: **the roster always sees people joining and leaving, and tracks movement with zones or
 `on_user_move`** (more in [Tools](tools.md#the-room-roster-botroom)). Earlier the roster followed
 both joins and leaves only when `on_user_join` and `on_user_leave` were overridden.
 

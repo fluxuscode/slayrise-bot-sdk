@@ -26,6 +26,10 @@ if __name__ == "__main__":
     Greeter().start()
 ```
 
+## Room games · 0.5.0
+
+Try [PartyBot](examples/party_games.py) with `!fashion`, `!dance` or `!mafia`. Join with `!join` and whisper `!vote @name`. [TreasureBot](examples/treasure.py) uses two configurable zones. See the [game guide](docs/en/games.md).
+
 ## Features
 
 - **Chat and talking:** public lines, whispers, a hidden channel between bots.

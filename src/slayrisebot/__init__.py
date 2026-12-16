@@ -23,6 +23,7 @@
 Полная документация — в каталоге ``docs/`` репозитория.
 """
 
+from .activities import Dialog, Game, Sessions
 from .api import BotAPI, split_message
 from .bot import ENV_ROOM_ID, ENV_TOKEN, ENV_URL, Bot
 from .cli import load_bot
@@ -75,11 +76,13 @@ from .models import (
     UserMovedEvent,
 )
 from .outfit import category_of, outfit_problems
+from .progress import Progress, Quest
 from .room import Room
 from .storage import JsonStore, JsonValue
 from .testing import Harness, RecordingRequester, Sent
+from .zones import Zones
 
-__version__ = "0.4.0"
+__version__ = "0.5.0"
 """Версия SDK."""
 
 __all__ = [
@@ -105,11 +108,13 @@ __all__ = [
     "Conversation",
     "ConversationPage",
     "CurrencyItem",
+    "Dialog",
     "DirectMessage",
     "EmoteEvent",
     "Engine",
     "Event",
     "Facing",
+    "Game",
     "GoldBar",
     "Harness",
     "InvalidArgument",
@@ -123,7 +128,9 @@ __all__ = [
     "NotConnected",
     "Phrases",
     "Position",
+    "Progress",
     "ProtocolError",
+    "Quest",
     "RateLimit",
     "RateLimited",
     "Reaction",
@@ -138,12 +145,14 @@ __all__ = [
     "RoomUser",
     "Sent",
     "SessionMetadata",
+    "Sessions",
     "SlayRiseError",
     "TipEvent",
     "User",
     "UserJoinedEvent",
     "UserLeftEvent",
     "UserMovedEvent",
+    "Zones",
     "category_of",
     "command",
     "every",

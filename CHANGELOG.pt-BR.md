@@ -8,6 +8,15 @@ mudanças de comportamento também podem vir em versões menores; elas estão se
 
 ## Não lançado
 
+## 0.5.0 — 2026-12-17
+
+### Jogos nas salas
+
+- Diálogos individuais por sussurro, partidas em grupo e zonas de movimento rodam no processo do bot.
+- O SQLite local mantém o progresso, as conquistas e a classificação entre sessões.
+- O anfitrião organiza desfile de moda, batalha de dança e Máfia. A caça ao tesouro demonstra as zonas.
+- O Fluxus usa posições locais e responde a acenos sem destinatário. A fila descarta movimentos antes de mensagens e gorjetas.
+
 ## 0.4.0 — 2026-12-11
 
 ### Alterado

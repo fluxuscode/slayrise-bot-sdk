@@ -8,6 +8,15 @@ may also come in minor versions; they are always listed here.
 
 ## Unreleased
 
+## 0.5.0 — 2026-12-17
+
+### Room games
+
+- Independent whisper dialogs, shared games and movement zones run in the bot process.
+- Local SQLite quests, achievements and leaderboards keep rewards across restarts.
+- The party host includes Fashion Show, Dance Battle and Mafia. The treasure hunt demonstrates zones.
+- Fluxus uses cached positions and handles greetings without a receiver. Under load the queue drops movement before chat and tips.
+
 ## 0.4.0 — 2026-12-11
 
 ### Changed

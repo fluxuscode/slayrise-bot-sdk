@@ -55,7 +55,7 @@ class Tracker(Bot):
         pass
 ```
 
-Sem `on_user_move`, a posição de uma pessoa na lista é onde ela estava ao entrar ou na última
+Sem zonas e sem `on_user_move`, a posição de uma pessoa na lista é onde ela estava ao entrar ou na última
 carga. Você pode atualizar a lista por completo a qualquer momento: `await self.refresh_room()`
 (uma requisição `info`). Antes da versão 0.3.0 as entradas e saídas também só atualizavam a lista
 se `on_user_join` e `on_user_leave` fossem sobrescritos.

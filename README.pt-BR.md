@@ -26,6 +26,10 @@ if __name__ == "__main__":
     Greeter().start()
 ```
 
+## Jogos nas salas · 0.5.0
+
+Experimente o [PartyBot](examples/party_games.py) com `!fashion`, `!dance` ou `!mafia`. Entre com `!join` e sussurre `!vote @nome`. O [TreasureBot](examples/treasure.py) usa duas zonas configuráveis. Consulte o [guia de jogos](docs/pt-BR/games.md).
+
 ## Recursos
 
 - **Chat e conversa:** falas públicas, sussurros, um canal oculto entre bots.

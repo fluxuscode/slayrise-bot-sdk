@@ -26,6 +26,7 @@ from typing import Final, cast
 
 import aiohttp
 
+from .activities import Sessions
 from .api import BotAPI
 from .commands import Command, CommandHandler, Commands, Context, Phrases
 from .decorators import COMMAND_MARK, EVERY_MARK, CommandSpec
@@ -50,6 +51,7 @@ from .models import (
     UserMovedEvent,
 )
 from .room import Room
+from .zones import Zones
 
 log = logging.getLogger("slayrisebot")
 
@@ -120,7 +122,7 @@ class Bot:
     **Подписки.** SDK просит у сервера только те события, для которых в классе
     переопределён обработчик, плюс чат (нужен командам) и, вне режима «чистой
     комнаты», входы и выходы (нужны ``bot.room``). Перемещения людей приходят,
-    только если переопределён ``on_user_move``: см. :class:`Room`.
+    если переопределён ``on_user_move`` или добавлены зоны: см. :class:`Room`.
 
     :cvar phrases: фразы бота при работе с командами (отказ, «подождите», ``!help``).
     :ivar room: состав комнаты, который SDK ведёт по событиям.
@@ -130,12 +132,17 @@ class Bot:
     phrases: Phrases = Phrases()
     """Фразы бота при работе с командами. Замените в своём классе, чтобы изменить язык или тон."""
 
+    max_dialogs: int = 64
+    """Предел параллельных диалогов на бота. Задайте в подклассе до создания экземпляра."""
+
     def __init__(self) -> None:
         """Создать бота. Подключения нет, пока не вызван :meth:`run` или :meth:`start`.
 
         Если вы переопределяете ``__init__``, первой строкой вызовите
         ``super().__init__()``: иначе команды и таймеры не будут найдены.
         """
+        self.zones = Zones()
+        self.sessions = Sessions(self._session_error, self.max_dialogs)
         self.room = Room()
         """Состав комнаты: кто здесь и где стоит (см. :class:`Room`)."""
         self.state: dict[str, object] = {}
@@ -300,7 +307,9 @@ class Bot:
         :raises NotConnected: бот не запущен.
         :raises ResponseError: сервер отказал.
         """
-        self.room._seed(await self.api.list_room_users())
+        users = await self.api.list_room_users()
+        self.room._seed(users)
+        self.zones._seed(users)
 
     # ---- запуск ----------------------------------------------------------------
 
@@ -350,6 +359,7 @@ class Bot:
             on_session=self._on_session,
             on_event=self._on_event,
             on_arrival=self._on_arrival,
+            on_disconnect=self.sessions.close,
             reconnect=reconnect,
         )
         self._engine = engine
@@ -358,6 +368,7 @@ class Bot:
         try:
             await engine.run()
         finally:
+            await self.sessions.close()
             await self._stop_schedules()
             if self._http is not None:
                 await self._http.close()
@@ -575,12 +586,22 @@ class Bot:
             # Входы и выходы редки, а без них ``bot.room`` врёт: сохраняем состав верным,
             # даже если бот не переопределял ``on_user_join`` и ``on_user_leave``.
             wanted.update(("user_joined", "user_left"))
+        if self.zones:
+            wanted.update(("user_joined", "user_left", "user_moved"))
         for method, subscription in _SUBSCRIPTION_OF.items():
             if getattr(cls, method) is not getattr(Bot, method):
                 wanted.add(subscription)
         return frozenset(wanted)
 
+    async def _session_error(self, error: Exception) -> None:
+        try:
+            await self.on_error(error, None)
+        except Exception:
+            log.exception("ошибка в on_error фонового сценария")
+
     async def _on_session(self, session: SessionMetadata) -> None:
+        await self.sessions.close()
+        self.zones._seed(())
         self._session = session
         self.room._reset()
         self._start_schedules()
@@ -594,6 +615,14 @@ class Bot:
 
     async def _on_event(self, event: Event) -> None:
         self._track_room(event)
+        if isinstance(event, UserLeftEvent):
+            self.sessions.leave(event.user.id)
+        elif isinstance(event, ChatEvent):
+            self.sessions._feed(event)
+        if self.zones and isinstance(event, (UserJoinedEvent, UserMovedEvent, UserLeftEvent)):
+            location = None if isinstance(event, UserLeftEvent) else event.position
+            for callback in self.zones._update(event.user.id, location):
+                await self._guard(event, callback(event.user))
         await self._guard(event, self._route(event))
         if isinstance(event, ChatEvent):
             await self._guard(event, self._run_command(event))

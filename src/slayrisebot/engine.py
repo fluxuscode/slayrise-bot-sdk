@@ -9,10 +9,8 @@
   запрос он находит по ``rid`` и передаёт тому, кто ждёт. События ставит в очередь.
 * *Диспетчер* берёт события из очереди по одному и вызывает обработчики бота в
   порядке прихода. Пока один обработчик не завершился, следующий не начинается.
-* Если обработчики не успевают и очередь (1024 события) заполнилась, самое
-  старое событие отбрасывается и считается в ``dropped_events``: сервер
-  отключает бота, который отстал слишком сильно, а оставаться на связи важнее
-  устаревшего события.
+* При переполнении очереди сначала вытесняются перемещения. Счётчик
+  dropped_events учитывает как вытесненные, так и отклонённые события.
 * *Лимитер* держит запрос, превышающий бюджет, до его очереди.
 * *Keepalive* раз в 20 секунд отправляет сигнал, чтобы сервер не счёл бота
   ушедшим.
@@ -34,6 +32,7 @@ import contextlib
 import logging
 import random
 import time
+from collections import OrderedDict
 from collections.abc import Awaitable, Callable, Iterable, Mapping
 from itertools import count
 from types import SimpleNamespace
@@ -43,7 +42,17 @@ import aiohttp
 
 from .errors import ConnectionRefused, NotConnected, ProtocolError, RateLimited, RequestTimeout, ResponseError
 from .limits import Limiter
-from .models import Event, SessionMetadata
+from .models import (
+    ChatEvent,
+    Event,
+    MessageEvent,
+    ModerationEvent,
+    SessionMetadata,
+    TipEvent,
+    UserJoinedEvent,
+    UserLeftEvent,
+    UserMovedEvent,
+)
 from .protocol import (
     Frame,
     decode,
@@ -82,6 +91,62 @@ type EventHandler = Callable[[Event], Awaitable[None]]
 type ArrivalHook = Callable[[Event], None]
 """Обычная функция, которую читатель вызывает в момент прихода события, до очереди."""
 type _QueueItem = SessionMetadata | Event
+
+class _Inbox:
+    """FIFO в норме. При переполнении вытесняем сначала движения, затем обычные события."""
+
+    def __init__(self, limit: int) -> None:
+        self.limit = limit
+        self._ready = asyncio.Event()
+        self._seq = count()
+        self._levels: list[OrderedDict[int, _QueueItem]] = [OrderedDict() for _ in range(4)]
+        self._last_move: dict[str, int] = {}
+        self._size = 0
+
+    @staticmethod
+    def _priority(item: _QueueItem) -> int:
+        if isinstance(item, SessionMetadata):
+            return 3
+        if isinstance(item, (ChatEvent, TipEvent, UserLeftEvent, UserJoinedEvent, MessageEvent, ModerationEvent)):
+            return 2
+        return 0 if isinstance(item, UserMovedEvent) else 1
+
+    def _remove(self, level: int, index: int) -> _QueueItem:
+        item = self._levels[level].pop(index)
+        if isinstance(item, UserMovedEvent) and self._last_move.get(item.user.id) == index:
+            del self._last_move[item.user.id]
+        self._size -= 1
+        return item
+
+    def put(self, item: _QueueItem) -> bool:
+        """True означает потерю одного события, включая отбрасывание входящего."""
+        level = self._priority(item)
+        full = 0 < self.limit <= self._size
+        if full:
+            if isinstance(item, UserMovedEvent) and item.user.id in self._last_move:
+                self._remove(0, self._last_move[item.user.id])
+            else:
+                lowest = next(i for i, bucket in enumerate(self._levels) if bucket)
+                if lowest > level:
+                    return True
+                self._remove(lowest, next(iter(self._levels[lowest])))
+        index = next(self._seq)
+        self._levels[level][index] = item
+        if isinstance(item, UserMovedEvent):
+            self._last_move[item.user.id] = index
+        self._size += 1
+        self._ready.set()
+        return full
+
+    async def get(self) -> _QueueItem:
+        await self._ready.wait()
+        index, level = min((next(iter(bucket)), i) for i, bucket in enumerate(self._levels) if bucket)
+        item = self._remove(level, index)
+        if not self._size:
+            self._ready.clear()
+        return item
+
+
 
 
 class Requester(Protocol):
@@ -143,6 +208,7 @@ class Engine:
         on_session: SessionHandler,
         on_event: EventHandler,
         on_arrival: ArrivalHook | None = None,
+        on_disconnect: Callable[[], Awaitable[None]] | None = None,
         reconnect: bool = True,
         request_timeout: float = 10.0,
         keepalive_interval: float = 20.0,
@@ -162,6 +228,7 @@ class Engine:
         :param on_session: вызывается при каждом (пере)подключении с данными сессии.
         :param on_event: вызывается диспетчером для каждого события по порядку.
         :param on_arrival: необязательный обычный вызов в момент прихода события, до очереди.
+        :param on_disconnect: отмена фоновых сценариев при разрыве соединения.
         :param reconnect: подключаться заново после потери связи.
         :param request_timeout: сколько секунд ждать ответ на запрос.
         :param keepalive_interval: как часто отправлять keepalive, в секундах.
@@ -180,6 +247,7 @@ class Engine:
         self._on_session = on_session
         self._on_event = on_event
         self._on_arrival = on_arrival
+        self._on_disconnect = on_disconnect
         self._reconnect = reconnect
         self._request_timeout = request_timeout
         self._keepalive_interval = keepalive_interval
@@ -188,7 +256,7 @@ class Engine:
         self._not_found_grace = not_found_grace
         self._rate_limit_pause = rate_limit_pause
         self._stop_event = asyncio.Event()
-        self._queue: asyncio.Queue[_QueueItem] = asyncio.Queue(maxsize=queue_size)
+        self._queue = _Inbox(queue_size)
         self._pending: dict[str, asyncio.Future[Frame]] = {}
         self._rids = count(1)
         self._limiter = Limiter({})
@@ -356,6 +424,8 @@ class Engine:
                 self._ws = None
                 self._session = None
                 self._fail_pending("соединение потеряно")
+                if self._on_disconnect is not None:
+                    await self._on_disconnect()
 
     async def _handshake(self, ws: aiohttp.ClientWebSocketResponse) -> None:
         message = await asyncio.wait_for(ws.receive(), timeout=self._request_timeout)
@@ -435,11 +505,7 @@ class Engine:
     # ---- очереди --------------------------------------------------------------
 
     def _enqueue(self, item: _QueueItem) -> None:
-        try:
-            self._queue.put_nowait(item)
-        except asyncio.QueueFull:
-            self._queue.get_nowait()
-            self._queue.put_nowait(item)
+        if self._queue.put(item):
             self.dropped_events += 1
             if self.dropped_events == 1 or self.dropped_events % 1000 == 0:
                 log.warning("обработчики не успевают: отброшено событий — %d", self.dropped_events)

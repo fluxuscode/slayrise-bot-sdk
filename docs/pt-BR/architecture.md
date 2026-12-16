@@ -135,7 +135,7 @@ reage nem ao chat nem às entradas. As regras:
 - sempre dê um `timeout` ao `wait_for`.
 
 **3. A fila é limitada.** Ela comporta 1024 eventos. Se os manipuladores não dão conta e a fila
-enche, **o evento mais antigo é descartado** (o contador `engine.dropped_events` cresce e um
+enche, **os movimentos são descartados primeiro, depois os eventos comuns e por último mensagens, gorjetas, entradas e saídas** (o contador `engine.dropped_events` cresce e um
 aviso vai para o log). Isso é proposital: o servidor desconecta um bot que fica atrasado demais, e
 continuar conectado importa mais do que entregar um evento ultrapassado.
 
@@ -174,10 +174,10 @@ eventos sem os quais o bot não consegue trabalhar:
 | `on_message` | `message` |
 
 As assinaturas vão no parâmetro do endereço `?events=chat,user_joined,user_left`. A
-consequência: se você não sobrescreveu, por exemplo, `on_user_move`, os movimentos das pessoas
+consequência: se você não usa zonas nem sobrescreve `on_user_move`, os movimentos das pessoas
 não chegam ao bot de jeito nenhum, nem pela rede nem para a fila. Isso economiza tráfego, mas
 também afeta o `bot.room`: **a lista sempre vê as pessoas entrando e saindo, mas os movimentos
-delas só com `on_user_move`** (mais em [Ferramentas](tools.md#a-lista-da-sala-botroom)). Antes,
+delas com zonas ou `on_user_move`** (mais em [Ferramentas](tools.md#a-lista-da-sala-botroom)). Antes,
 a lista acompanhava entradas e saídas só quando `on_user_join` e `on_user_leave` eram
 sobrescritos.
 

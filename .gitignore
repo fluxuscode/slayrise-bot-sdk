@@ -23,3 +23,5 @@ dist/
 tips.json
 visits.json
 visit_log.json
+*.sqlite3
+*.sqlite3-*

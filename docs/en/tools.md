@@ -54,7 +54,7 @@ class Tracker(Bot):
         pass
 ```
 
-Without `on_user_move` a person's position in the roster is where they were when they entered or
+Without zones or `on_user_move` a person's position in the roster is where they were when they entered or
 at the last load. You can refresh the roster fully at any moment: `await self.refresh_room()` (one
 `info` request). Before version 0.3.0 joins and leaves also updated the roster only if
 `on_user_join` and `on_user_leave` were overridden.

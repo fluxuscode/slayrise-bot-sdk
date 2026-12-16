@@ -18,6 +18,7 @@
 
 from __future__ import annotations
 
+import asyncio
 from collections.abc import Mapping
 from dataclasses import dataclass, field
 
@@ -196,6 +197,7 @@ class Harness[B: Bot]:
         """
         self.bot._on_arrival(event)
         await self.bot._on_event(event)
+        await asyncio.sleep(0)  # дать уже готовым фоновым диалогам обработать реплику
 
     async def say(self, username: str, message: str, *, whisper: bool = False) -> None:
         """Сделать так, чтобы пользователь написал в чат или прошептал боту.

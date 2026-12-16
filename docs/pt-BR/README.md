@@ -58,5 +58,7 @@ Se você está aqui pela primeira vez, leia nesta ordem:
 |---|---|
 | Python | 3.13 e mais novo |
 | Dependências | `aiohttp` |
-| Versão do SDK | 0.4.0 |
+| Versão do SDK | 0.5.0 |
 | Do dono do bot | uma assinatura PREMIUM ativa |
+
+[Jogos e diálogos](games.md)
